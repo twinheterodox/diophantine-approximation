@@ -28,3 +28,7 @@ mkdir -p build
 pdflatex -no-shell-escape -halt-on-error -output-directory=build paper/smooth-neighboring-convergents.tex
 pdflatex -no-shell-escape -halt-on-error -output-directory=build paper/smooth-neighboring-convergents.tex
 ```
+
+## License
+
+Project-owned material in this repository, including the corresponding files in earlier public versions and downloads, is available under the [Apache License, Version 2.0](LICENSE). Third-party material retains its own terms. Existing license grants continue to apply.
