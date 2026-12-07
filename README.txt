@@ -45,3 +45,11 @@ centers and the sign-digit and residue-class identities through 50,000.
 The bear glyph is Twemoji artwork by Twitter, Inc. and other contributors
 (https://github.com/twitter/twemoji), licensed under CC BY 4.0
 (https://creativecommons.org/licenses/by/4.0/).
+
+License
+
+Project-owned material in this repository, including the corresponding files
+in earlier public versions and downloads, is available under the Apache
+License, Version 2.0. The full text is in LICENSE. Third-party material
+retains its own terms. Existing license grants continue to apply.
+The Twemoji artwork carries the CC BY 4.0 attribution given above.
