@@ -1,0 +1,6 @@
+L=1, prime x=17: exact remainder formula and rigorous tail bound verified at 6 rational slopes.
+L=2, prime x=727: exact remainder formula and rigorous tail bound verified at 6 rational slopes.
+L=3, prime x=47527: exact remainder formula and rigorous tail bound verified at 6 rational slopes.
+The prescribed radius-2 congruences give a prime center 531551 modulo 1334025.
+The first two centers in the progression 199 mod 450 have opposite signs and both neighbors vanish for dilations 1 and 2.
+Checked disjoint sign digits and the mod-2/mod-4 identity through n=50000.
