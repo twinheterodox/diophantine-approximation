@@ -56,7 +56,7 @@ This improves the sufficient growth base from 2 to √3 for weights (2,1) in the
 
 ## Build
 
-From the repository root, build the general-weight paper with:
+From this paper’s directory, build the general-weight paper with:
 
 ```bash
 bash build-family.sh
