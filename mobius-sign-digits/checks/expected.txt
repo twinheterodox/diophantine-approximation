@@ -1,0 +1,9 @@
+First three occupied positions for P and N: [1, 6, 10] [2, 3, 5]
+First 21 decimal places of P - N: 0.102011334817810364743
+Center 199 has sign -1. Both neighboring positions vanish at dilations 1 and 2.
+Center 649 has sign +1. Both neighboring positions vanish at dilations 1 and 2.
+Reduced square classes modulo 5: [1, 4]
+At 49 the two prime-square weights sum to 0.
+At 47089 the two prime-square weights sum to 2.
+The exact exponent of 5 in 7^2 + 1 is 2.
+The exact exponent of 5 in 17^2 + 1 is 1.

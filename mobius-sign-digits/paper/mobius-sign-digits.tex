@@ -1,0 +1,510 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,needspace}
+\usepackage[letterpaper,hmargin=1.06in,top=.87in,bottom=.85in]{geometry}
+\usepackage{xcolor}
+\usepackage{twemojis,accsupp}
+\makeatletter
+\DeclareUnicodeCharacter{1F43B}{%
+  \begingroup
+  % The Twemoji PDF already supplies the glyph's transparency group.
+  \let\Gread@transgrouptrue\Gread@transgroupfalse
+  % A zero-width text span lets readers copy the emoji along with the sentence.
+  \BeginAccSupp{space,method=hex,unicode,ActualText=D83DDC3B}\EndAccSupp{}%
+  \texttwemoji{bear}\endgroup}
+\makeatother
+\definecolor{linkblue}{HTML}{17568A}
+\usepackage[colorlinks=true,allcolors=linkblue]{hyperref}
+\hypersetup{pdfauthor={twinheterodox},pdftitle={Linear independence of Möbius digit sums},
+  pdfsubject={Values of multiplicative generating functions at reciprocal powers of Pisot numbers},
+  pdfinfo={IllustrationCredit={Bear glyph from Twemoji by Twitter, Inc. and other contributors
+    (https://github.com/twitter/twemoji), licensed under CC BY 4.0
+    (https://creativecommons.org/licenses/by/4.0/).}}}
+\pdfsuppressptexinfo=15
+\pdftrailerid{}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\OK}{\mathcal O_K}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+\setlength{\emergencystretch}{1em}
+\title{\Large\bfseries Linear independence of Möbius digit sums}
+\author{twinheterodox\\[-1pt]{\small Prepared with Codex}}
+\date{December 6, 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+Partition the squarefree positive integers by the parity of their number
+of prime factors. We prove that the two sums of \(2^{-n}\) over these sets,
+together with \(1\), are linearly independent over \(\Q\). Thus subtracting
+any rational multiple of one from the other gives an irrational number.
+At every Pisot base \(\beta\), independence holds over \(\Q(\beta)\)
+simultaneously for all reduced classes of a fixed modulus and all dilations
+\(n\mapsto rn\), \(r\ge1\) an integer. For multiplicative functions whose
+values on prime powers depend only on the exponent and lie in
+\(\{-1,0,1\}\), with both a zero and a nonzero value, we characterize the
+nonvanishing classes and prove joint independence of their series values.
+\end{abstract}
+
+\section{Two binary numbers}
+
+At each squarefree positive integer \(n\), place a \(1\) in the \(n\)th
+binary place of one of two numbers. Use the first number if \(n\) has an
+even number of prime factors and the second if it has an odd number.
+At all other places put zeros. In terms of the Möbius function \(\mu\),
+which takes the values \(+1\) and \(-1\) on these two sets and \(0\)
+off them, the numbers are
+\[
+ P=\sum_{\mu(n)=1}2^{-n}=2^{-1}+2^{-6}+2^{-10}+\cdots,\qquad
+ N=\sum_{\mu(n)=-1}2^{-n}=2^{-2}+2^{-3}+2^{-5}+\cdots .
+\]
+The first place belongs to \(P\) because \(1\) has no prime factors.
+The Chinese remainder theorem gives arbitrarily long blocks of consecutive
+integers each divisible by a different prescribed prime square. Both
+expansions have zeros throughout these blocks and infinitely many ones,
+at primes for \(N\) and at twice an odd prime for \(P\). Neither expansion
+is eventually periodic, so both numbers are irrational. Their ones occupy
+disjoint positions, so \(P+N\) has a \(1\) at exactly the squarefree positions.
+The same zero blocks and the ones at primes prove \(P+N\) irrational too.
+Could \(P-N\) or \(P-2N\) be rational? We prove that \(P-tN\) is
+irrational for every \(t\in\Q\).
+
+We can replace \(2^{-n}\) by \(\beta^{-n}\) for any \emph{Pisot number}
+\(\beta\), a real algebraic integer greater than \(1\) whose other conjugates
+all have absolute value less than \(1\)~\cite[\S2.3]{fp}.
+
+\begin{theorem}[Möbius signs]\label{thm:signs}
+The numbers \(1,P,N\) are linearly independent over \(\Q\).
+More generally, fix a Pisot number \(\beta\) and a modulus \(m\ge1\).
+For every reduced class \(a\bmod m\), each sign \(\varepsilon\in\{1,-1\}\)
+and every positive integer \(r\), put
+\[
+ B_{\varepsilon,a,r}=\sum_{\substack{n\ge1,\ n\equiv a\bmod m\\
+                                     \mu(n)=\varepsilon}}\beta^{-rn}.
+\]
+Then \(1\) and all the “Bear” numbers \(B_{\varepsilon,a,r}\) are jointly
+linearly independent over \(\Q(\beta)\).\footnote{Every finite gathering of
+Bears is linearly independent.~🐻}
+\end{theorem}
+
+\begin{samepage}
+In particular, the difference
+\[
+             P-N=\sum_{n\ge1}\frac{\mu(n)}{2^n}
+                 =0.102011334817810364743\ldots
+\]
+is irrational. Its decimal digits form OEIS sequence
+\href{https://oeis.org/A238270}{A238270}~\cite{oeis}.
+\end{samepage}
+
+In the series \(B_{\varepsilon,a,r}\), \(n\) determines the residue class and \(r\)
+moves the coefficient to position \(rn\).
+For example, take \(m=4\) and \(\beta=2\). Sorting the odd squarefree
+integers by both sign and residue \(1\) or \(3\) gives four binary
+numbers. These four, their four counterparts with all digit positions
+doubled, and \(1\) are linearly independent over \(\Q\).
+Throughout, independence of an infinite family means independence of
+each finite subfamily.
+
+\paragraph{Why \(P-tN\) is irrational.}
+In \(P-2N\) the first two terms cancel, since \(2^{-1}-2\cdot2^{-2}=0\).
+To prevent cancellation for any fixed nonzero \(t\in\Q\), we isolate a
+prime between two long blocks of zeros. Write \(S=P-tN=\sum_{n\ge1}c_n2^{-n}\).
+Given \(L\ge1\), choose a different prime \(q_h>L\) for each offset
+\(0<|h|\le L\). The congruences \(x\equiv-h\pmod{q_h^2}\) define a
+reduced residue class by the Chinese remainder theorem, since \(q_h\nmid h\).
+Dirichlet's theorem~\cite{dirichlet} gives a prime \(x>L\) in that class.
+Then \(c_x=-t\), and each neighbor \(x+h\) has a square factor, so
+\(c_{x+h}=0\).
+
+If \(S\) were rational, the remainders
+\(R_k=2^kS-\sum_{n=1}^k c_n2^{k-n}\) would have a common denominator,
+since \(c_n\in\{0,1,-t\}\). The zeros before \(x\) make the remainder
+small, and those after \(x\) keep it nonzero. Indeed,
+\[
+ R_{x-L-1}=2^{-L-1}(-t+E_L),\qquad
+ E_L=\sum_{h>L}c_{x+h}2^{-h},\qquad |E_L|\le\max(1,|t|)\,2^{-L}.
+\]
+For large \(L\), \(|E_L|<|t|\), so these remainders are nonzero and tend
+to zero, which is impossible with a common denominator. The digit argument
+covers \(t=0\). Since \(N\) is irrational, a nontrivial rational relation
+among \(1,P,N\) would have a nonzero coefficient of \(P\). Dividing by it
+would give \(P-tN\in\Q\) for some rational \(t\), a contradiction.
+
+\paragraph{Earlier results.}
+Borwein and Coons~\cite[discussion preceding Corollary~2]{bc} used the prime-square
+congruences above to prove that \(\sum_{n\ge1}\mu(n)3^{-n}\) is
+irrational. They also proved that \(\sum_{n\ge1}\mu(n)z^n\) is
+transcendental over \(\Q(z)\). Their zero blocks alone also suffice for
+\(P-N\) at base two. In any such remainder, the absolute value of the first
+nonzero term exceeds the sum of the absolute values of all later terms,
+since some later coefficient vanishes.
+
+There are also earlier results for the squarefree support itself.
+Chen and Ruzsa~\cite{cr} proved irrationality of
+\(\sum_{n\in A}n2^{-n}\) for every infinite set \(A\) of squarefree
+integers. A second proof of the irrationality of \(P+N\) comes from the
+identity \(\mu(n)^2=\sum_{d^2\mid n}\mu(d)\). At any integer \(b\ge2\),
+\[
+          \sum_{n\ge1}\frac{\mu(n)^2}{b^n}
+              =\sum_{d\ge1}\frac{\mu(d)}{b^{d^2}-1}.
+\]
+The right-hand side is irrational by the sparse Lambert
+criterion~\cite[Theorem~1]{lambert}, since infinitely many \(\mu(d)\)
+are nonzero and \(\sum_d|\mu(d)|/d^2<\infty\). At \(b=2\) the left-hand
+side is \(P+N\).
+
+For comparison, Kudo's polynomial-exponent theorem~\cite[Theorem~1.1]{kudo}
+already gives independence of \(1\) and the sums
+\(\sum_{n\ge1}\beta^{-rn^2}\) as \(r\ge1\) varies. The criteria of
+Kaneko, Suzuki and Tachiya~\cite[Theorems~1 and~2]{kst} allow more
+general supports but require their density to tend to zero along a
+sequence. The support of both \(\mu\) and \(\mu^2\) has density
+\(\prod_p(1-p^{-2})=6/\pi^2\). The proof here uses the freedom to
+prescribe prime factors at a few positions, even within a set of
+positive density.
+
+\section{Which residue classes contribute?}
+
+The two functions \(\mu\) and \(\mu^2\) are multiplicative. Both vanish
+on \(p^j\) for \(j\ge2\), and their respective values at \(p\) are
+\(-1\) and \(1\), independently of the prime. Allow a common sequence
+\(u=(u_1,u_2,\ldots)\) of prime-power values in \(\{-1,0,1\}\), and set
+\[
+        f_u(1)=1,\qquad f_u(n)=\prod_{p^j\parallel n}u_j\quad(n>1).
+\]
+Here \(p^j\parallel n\) means that \(p\) occurs in \(n\) to exact exponent
+\(j\ge1\). Martin, Mossinghoff and Trudgian~\cite{mmt} studied these
+functions, called \emph{fake mu's}, through the bias of their partial
+sums. We consider their ordinary generating functions.
+
+Throughout this section and the proof, \(u\) contains both a zero entry
+and a nonzero entry. The former lets us annul a coefficient by fixing
+one prime exponent, and the latter gives us integers \(n>1\) with
+\(f_u(n)\ne0\). Let
+\[
+  g(u)=\gcd\{j\ge1:u_j\ne0\},\qquad U_m=(\Z/m\Z)^\times,\qquad
+  U_m^g=\{v^g:v\in U_m\}.
+\]
+For \(m=1\) we take \(U_1\) to be the one-element group. For \(a\in U_m\)
+write
+\[
+      G_{u,a}(z)=\sum_{\substack{n\ge1\\n\equiv a\bmod m}} f_u(n)z^n
+             \qquad(|z|<1).
+\]
+For example, choose \(u_j=1\) for even \(j\) and \(u_j=0\) for odd \(j\).
+Then \(f_u\) indicates the perfect squares. Modulo \(5\), the reduced
+classes \(2\) and \(3\) give zero series, while \(1\) and \(4\) contain
+squares. The next theorem determines the exact restriction for every \(u\).
+
+\begin{theorem}[Prime-power values]\label{thm:general}
+Fix a Pisot number \(\beta\) and an integer \(m\ge1\). For \(a\in U_m\),
+the series \(G_{u,a}\) vanishes identically exactly when
+\(a\notin U_m^{g(u)}\). The indexed family
+\[
+   1,\qquad G_{u,a}(\beta^{-r})\qquad
+   \bigl(u\text{ as above},\ a\in U_m^{g(u)},\ r=1,2,\ldots\bigr)
+\]
+is linearly independent over \(\Q(\beta)\).
+\end{theorem}
+
+The restriction to reduced classes matters even for the squarefree
+indicator. Every even squarefree number is twice an odd squarefree
+number, so the even-class series at \(z\) equals the odd-class series
+at \(z^2\). Fixing the modulus matters even among reduced classes.
+At the same \(z\), the squarefree series for the odd class modulo \(2\)
+is the sum of its series for the classes \(1\) and \(3\) modulo \(4\).
+
+With \(m=1\) the theorem includes \(\mu\) together with the indicators
+of the \(k\)-free integers for every \(k\ge2\). For the latter take
+\(u_j=1\) for \(j<k\) and \(u_j=0\) for \(j\ge k\). In particular the
+squarefree and cubefree sums are jointly independent with \(1\), although
+every squarefree integer occurs in both.
+
+\begin{proof}[Deduction of Theorem~\ref{thm:signs}]
+Take \(u^-=(-1,0,0,\ldots)\) and \(u^+=(1,0,0,\ldots)\), giving
+\(f_{u^-}=\mu\) and \(f_{u^+}=\mu^2\). Both have \(g(u)=1\).
+For each \(a,r\), the two independent series in
+Theorem~\ref{thm:general} give the signed difference and the sum
+\[
+ \begin{aligned}
+   G_{u^-,a}(\beta^{-r})&=B_{1,a,r}-B_{-1,a,r},\\
+   G_{u^+,a}(\beta^{-r})&=B_{1,a,r}+B_{-1,a,r}.
+ \end{aligned}
+\]
+The change of coordinates is invertible for each pair, so it preserves
+joint independence with \(1\). At \(\beta=2,\ m=1,\ r=1\) the two sign sums
+are precisely \(P\) and \(N\). This proves both assertions.
+\end{proof}
+
+\section{An isolated coefficient at a Pisot base}\label{sec:tails}
+
+Consider a linear combination of the two binary sign sums and the same
+sums with their digit positions doubled. Choose an odd center \(x\), so
+only the undilated sums can contribute there. To kill both dilations at
+the left neighbor, make \(x-1\) and its half multiples of \(9\).
+At the right neighbor, make \(x+1\) and its half multiples of \(25\).
+This requires \(x\equiv1\pmod{18}\) and \(x\equiv-1\pmod{50}\), or
+equivalently \(x\equiv199\pmod{450}\). The first two positive solutions
+give opposite signs. The prime \(199\) has Möbius value \(-1\), and
+\(649=11\cdot59\) has value \(+1\). Thus either undilated sign can be
+isolated. We will construct such centers with arbitrarily many zeros on
+each side.
+
+The zeros after the center keep later
+coefficients from cancelling its contribution. The zeros before it
+make that nonzero contribution arbitrarily small after the preceding
+terms have been removed. At an integer base, a rational value would
+put all the rescaled remainders on a fixed rational grid. At a Pisot
+base the same separation follows from the norm. We use the real
+Pisot separation argument that Frougny and
+Pelantová~\cite[Theorem~3.6]{fp} trace to Garsia~\cite{garsia}.
+
+\begin{lemma}\label{lem:tails}
+Let \(\beta\) be Pisot and \(K=\Q(\beta)\). Suppose \(c_j\), \(j\ge1\),
+belong to a finite subset of \(K\). Assume there is a fixed
+\(\delta\ne0\) such that for every \(L\ge1\) some \(x>L\) satisfies
+\[
+          c_x=\delta,\qquad c_{x+h}=0\quad(1\le |h|\le L).
+\]
+Then \(S=\sum_{j\ge1}c_j\beta^{-j}\) lies outside \(K\).
+\end{lemma}
+
+\begin{proof}
+Suppose \(S\in K\). Multiply \(S\) and all \(c_j\) by the same positive
+integer to make them algebraic integers, scaling \(\delta\) with them.
+For \(k\ge0\) the rescaled remainder
+\[
+   T_k=\beta^kS-\sum_{j=1}^k c_j\beta^{k-j}
+      =\sum_{i\ge1}c_{k+i}\beta^{-i}
+\]
+belongs to \(\OK\), the ring of integers of \(K\), by the first expression.
+For each other embedding \(\sigma:K\hookrightarrow\mathbb C\),
+the Pisot condition gives \(|\sigma(\beta)|<1\). Summing a geometric
+series in the first expression gives
+\[
+   |\sigma(T_k)|\le |\sigma(S)|+
+        \frac{\max_j|\sigma(c_j)|}{1-|\sigma(\beta)|}.
+\]
+If \(T_k\ne0\), its norm is a nonzero integer. The norm is \(T_k\)
+times one factor for each other embedding, all bounded independently of
+\(k\). Hence \(|T_k|\ge\eta\) for some fixed \(\eta>0\) whenever \(T_k\ne0\).
+When \(K=\Q\), one may simply take \(\eta=1\).
+
+Use the second expression for \(T_k\) at a center \(x\). With
+\(C=\max_j|c_j|\), the right gap gives
+\[
+        \left|T_{x-1}-\frac{\delta}{\beta}\right|
+                 \le \frac{C\,\beta^{-(L+1)}}{\beta-1}.
+\]
+Hence \(T_{x-1}\) is bounded and nonzero for large \(L\). By the left
+gap \(T_{x-L-1}=\beta^{-L}T_{x-1}\). These nonzero remainders tend
+to zero as \(L\) grows, contradicting the lower bound.
+\end{proof}
+
+\section{Prescribing the center and its neighbors}\label{sec:arithmetic}
+
+We first determine where the center can lie. We will need to choose
+its prime factors outside a finite set, so that other dilations cannot
+enter at this position. For instance, suppose the allowed exponents are
+\(2\) and \(3\). To reach a prescribed unit \(a\), choose distinct primes
+\(p\equiv a^{-1}\) and \(q\equiv a\bmod m\). Then \(p^2q^3\equiv a\)
+because \(3-2=1\). The same idea works with the gcd of any set of
+allowed exponents.
+
+\begin{lemma}\label{lem:class}
+If \(f_u(n)\ne0\) and \(n\) represents a unit modulo \(m\), then
+\(n\bmod m\in U_m^{g(u)}\). Conversely, for any \(a\in U_m^{g(u)}\)
+and any finite set of primes, there exists an integer \(n_0\equiv a\bmod m\)
+coprime to every prime in that set with \(f_u(n_0)\ne0\).
+\end{lemma}
+
+\begin{proof}
+Each prime exponent in a supported \(n\) is divisible by \(g=g(u)\).
+Thus \(n\) is a \(g\)th power, including \(n=1\). Conversely, write
+\(a=v^g\) in \(U_m\). Choose finitely many allowed exponents \(j_i\)
+whose gcd is \(g\), and integers \(h_i\) with \(\sum_i h_i j_i=g\).
+Dirichlet's theorem on primes in arithmetic progressions~\cite{dirichlet} supplies
+distinct primes \(p_i\equiv v^{h_i}\bmod m\) outside the forbidden set.
+Negative \(h_i\) use the inverse of \(v\) in \(U_m\).
+Then \(n_0=\prod_i p_i^{j_i}\) has residue \(v^g=a\) and
+\(f_u(n_0)=\prod_i u_{j_i}\ne0\).
+\end{proof}
+
+\Needspace{2\baselineskip}
+\begin{proof}[Proof of Theorem~\ref{thm:general}]
+Lemma~\ref{lem:class} proves the assertion about zero series. For
+independence, take a nonempty finite collection of distinct admissible
+triples \((r,u,a)\) and nonzero coefficients \(\lambda_{r,u,a}\in K\).
+We must show that their combination cannot belong to \(K\), since any
+constant term in a relation would put it there. Collect terms by their
+position \(j=rn\). Absolute convergence gives
+\begin{equation}\label{eq:digits}
+  \sum_{r,u,a}\lambda_{r,u,a}G_{u,a}(\beta^{-r})
+      =\sum_{j\ge1}c_j\beta^{-j},\qquad
+  c_j=\sum_{\substack{r,u,a:\ r\mid j\\j/r\equiv a\bmod m}}
+            \lambda_{r,u,a}f_u(j/r).
+\end{equation}
+The \(c_j\) take only finitely many values. To apply
+Lemma~\ref{lem:tails} we construct a fixed \(c_x\ne0\) whose two gaps
+can be made as long as desired.
+
+\smallskip\noindent\emph{One dilation and one class.}
+Let \(M\) be the least common multiple of the dilations, and choose a
+dilation \(r_0\) minimal under divisibility among them. Fix one triple
+\((r_0,u_*,a_0)\) in the combination. Lemma~\ref{lem:class} supplies
+\(n_0\equiv a_0\bmod m\) coprime to \(mM\) with \(f_{u_*}(n_0)\ne0\).
+If we multiply \(n_0\) by primes congruent to \(1\bmod m\) and coprime to
+\(M\), the product \(n\) stays in the same class, and the only dilation
+that can divide \(r_0 n\) is \(r_0\). Indeed, any such dilation divides
+\(M\), so it must divide \(r_0\), and minimality applies. Only the
+functions at the pair \((r_0,a_0)\) can now contribute at the center.
+
+\smallskip\noindent\emph{Separating those functions.}
+Write \(b_u=\lambda_{r_0,u,a_0} f_u(n_0)\) for the remaining weights,
+discarding zero weights. In particular \(b_{u_*}\ne0\).
+Multiplication by a fresh prime to exponent \(j\) multiplies each
+weight by \(u_j\). We need a product of such operations whose weighted
+sum is nonzero. For example, take two functions, each with weight \(1\).
+Let their values on every prime square be \(1\) and \(-1\), respectively.
+At \(7^2\equiv4\bmod5\) their contributions cancel. Multiplication
+by \(31^2\) keeps the residue \(4\), and at \(7^2\cdot31^2\) both
+functions contribute \(1\). Interpolation selects a product of prime
+powers for any finite list of distinct sequences.
+
+For each remaining \(w\ne u_*\), and also for the all-zero sequence
+\(w=0\), choose a coordinate \(i(w)\) with \(w_{i(w)}\ne(u_*)_{i(w)}\).
+The polynomial in these finitely many coordinates
+\[
+   H(X)=\prod_w
+     \frac{X_{i(w)}-w_{i(w)}}{(u_*)_{i(w)}-w_{i(w)}}
+\]
+equals \(1\) at \(u_*\) and \(0\) at each of the other sequences.
+Including the origin makes its constant term zero. Since
+\(\sum_u b_uH(u)=b_{u_*}\ne0\), some nonconstant monomial in \(H\)
+satisfies
+\begin{equation}\label{eq:monomial}
+           \delta=\sum_u b_u\,u_{j_1}\cdots u_{j_t}\ne0,\qquad t\ge1.
+\end{equation}
+Realize its first \(t-1\) factors using distinct primes
+\(p_i\equiv1\bmod m\) coprime to \(mMn_0\), even when some \(j_i\) repeat.
+Leave the last prime free so that we can prescribe the neighboring
+positions. Set
+\[
+      D=n_0\prod_{i<t}p_i^{j_i},\qquad A=r_0D,\qquad e=j_t .
+\]
+For every prime \(\ell\equiv1\bmod\operatorname{lcm}(m,M)\) with
+\(\ell\nmid D\), take \(x=A\ell^e\). All prime factors added to \(n_0\)
+are fresh, the class of \(x/r_0\) is \(a_0\), and
+\eqref{eq:digits}--\eqref{eq:monomial} give \(c_x=\delta\).
+
+\smallskip\noindent\emph{Making the neighbors zero.}
+Fix \(L\ge1\). For each offset \(h\) with \(1\le |h|\le L\) and each
+distinct \(u\) in the \emph{whole} combination, choose an exponent
+\(s\ge1\) with \(u_s=0\). We will impose one congruence on \(\ell\)
+forcing a fresh prime \(q\) to occur in \(x+h\) to \emph{exactly}
+exponent \(s\). Mere divisibility by \(q^s\) would allow an exponent
+where \(u\) becomes nonzero again. For example, \(7\) and \(17\) are
+both \(2\bmod5\), yet \(5\) occurs twice in \(7^2+1=50\) and only
+once in \(17^2+1=290\).
+
+Write \(F(T)=AT^e+h\). We use Schur's observation that infinitely many
+primes divide the values of a nonconstant integer polynomial~\cite{schur}.
+For this \(F\) the argument also gives a simple root modulo the new prime.
+Let \(B\) be a positive multiple of all primes already used and all
+prime divisors of \(eAmMh\). For an integer \(k\),
+\[
+           F(hBk)/h=1+A h^{e-1}(Bk)^e\equiv1\bmod B .
+\]
+Choose \(k\) so that the absolute value of this integer exceeds \(1\).
+Any of its prime divisors \(q\) is fresh and gives a root of \(F\bmod q\).
+The root is a unit since \(q\nmid Ah\), and the derivative \(eAT^{e-1}\)
+is nonzero there. A simple root lifts uniquely at each step to a root
+modulo \(q^s\). Of its \(q\) lifts modulo \(q^{s+1}\), exactly one
+remains a root. Choose any other lift as the residue of \(\ell\).
+It is a unit and gives \(v_q(A\ell^e+h)=s\).
+
+The primes for the different pairs \((h,u)\) are distinct and avoid
+\(mM\). The Chinese remainder theorem combines their prescriptions
+with \(\ell\equiv1\bmod\operatorname{lcm}(m,M)\) into one reduced
+residue class. Dirichlet's theorem supplies a prime \(\ell\) in it
+large enough that \(\ell\nmid D\) and \(x>L\).
+At position \(x+h\), any contributing dilation \(r\) divides \(M\).
+The prime \(q\) assigned to \((h,u)\) therefore has the same exact
+exponent \(s\) in \((x+h)/r\) as in \(x+h\). It kills that term of
+\eqref{eq:digits} because \(f_u(q^s)=u_s=0\). This holds for every
+term at every prescribed offset, while \(c_x=\delta\) still holds.
+Lemma~\ref{lem:tails} puts the combination outside \(K\), as required.
+\end{proof}
+
+\section*{Verification}
+Two AI collaborators checked the residue-class construction in the
+December 6 proof notes, including the Bézout and interpolation arguments.
+Independent AI audits of the six- and seven-page December 6 drafts
+checked the proofs and exposition of both theorems and reproduced the
+printed examples. The final audit also checked the remainder formula for
+\(P-tN\) by exact arithmetic at three prime centers for six rational values of \(t\).
+The source bundle includes the command
+\texttt{python3 checks/check\_examples.py}, run from its top-level
+directory. It checks the two binary expansions at their first nonzero
+positions, the centers \(199\) and \(649\) and their neighbors for
+dilations \(1\) and \(2\), and the examples modulo powers of \(5\).
+For the displayed decimal it sums the first \(100\) terms exactly and
+bounds the remaining absolute error by \(2^{-100}\).
+
+\small
+\begin{thebibliography}{99}
+\raggedright
+\setlength{\itemsep}{2pt}
+\bibitem{bc}
+P.~Borwein and M.~Coons, Transcendence of power series for some number
+theoretic functions, \emph{Proc. Amer. Math. Soc.} \textbf{137} (2009),
+1303--1305. \doi{10.1090/S0002-9939-08-09737-2}.
+\bibitem{cr}
+Y.-G.~Chen and I.~Z.~Ruzsa, On the irrationality of certain series,
+\emph{Period. Math. Hungar.} \textbf{38} (1999), 31--37.
+\doi{10.1023/A:1004742930674}. The squarefree case is also stated in
+V.~Berthé's \href{https://zbmath.org/1446744}{review, Zbl 0963.11036}.
+\bibitem{dirichlet}
+P.~G.~Lejeune Dirichlet, There are infinitely many prime numbers in all
+arithmetic progressions with first term and difference coprime (1837),
+English translation by R.~Stephan, \href{https://arxiv.org/abs/0808.1408v1}{arXiv:0808.1408}.
+\bibitem{fp}
+C.~Frougny and E.~Pelantová, Two applications of the spectrum of
+numbers, \emph{Acta Math. Hungar.} \textbf{156} (2018), 391--407.
+\doi{10.1007/s10474-018-0856-1}.
+\bibitem{garsia}
+A.~M.~Garsia, Arithmetic properties of Bernoulli convolutions,
+\emph{Trans. Amer. Math. Soc.} \textbf{102} (1962), 409--432.
+\doi{10.1090/S0002-9947-1962-0137961-5}.
+\bibitem{kst}
+H.~Kaneko, Y.~Suzuki and Y.~Tachiya, Refinements of Erdős's
+irrationality criterion for certain sparse infinite series,
+\emph{Int. J. Number Theory} \textbf{22} (2026), 2275--2299.
+\doi{10.1142/S1793042126501137}.
+\bibitem{kudo}
+S.~Kudo, A linear independence criterion for certain infinite series
+with polynomial orders, \emph{Acta Math. Hungar.} \textbf{176} (2025),
+341--364. \doi{10.1007/s10474-025-01548-w}.
+\bibitem{mmt}
+G.~Martin, M.~J.~Mossinghoff and T.~S.~Trudgian, Fake mu's,
+\emph{Proc. Amer. Math. Soc.} \textbf{151} (2023), 3229--3244.
+\doi{10.1090/proc/16186}.
+\bibitem{oeis}
+OEIS Foundation Inc., Decimal expansion of \(\sum_{n\ge1}\mu(n)/2^n\),
+\emph{The On-Line Encyclopedia of Integer Sequences},
+entry \href{https://oeis.org/A238270}{A238270} (2014).
+\bibitem{schur}
+I.~Schur, Über die Existenz unendlich vieler Primzahlen in einigen
+speziellen arithmetischen Progressionen, \emph{Sitzungsber. Berl. Math.
+Ges.} \textbf{11} (1912), 40--50.
+\href{https://zbmath.org/2625231}{JFM 43.0261.02}.
+\bibitem{lambert}
+twinheterodox, Rational relations among sparse Lambert sums,
+\href{https://hexagonmath.org/abs/2611.01392v1}{Hexagon 2611.01392v1}
+(2026).
+\end{thebibliography}
+\end{document}

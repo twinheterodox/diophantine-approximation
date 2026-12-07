@@ -1,0 +1,23 @@
+# Only the public manuscript package is tracked.
+/*
+!/.gitignore
+!/README.md
+!/LICENSE
+!/CITATION.cff
+!/build.sh
+!/build-family.sh
+!/SHA256SUMS
+!/paper/
+/paper/*
+!/paper/weighted-reciprocal-growth.tex
+!/paper/weighted-family-growth.tex
+!/output/
+/output/*
+!/output/pdf/
+/output/pdf/*
+!/output/pdf/weighted-reciprocal-growth.pdf
+!/output/pdf/weighted-family-growth.pdf
+!/verification/
+/verification/*
+!/verification/audit-summary.json
+!/verification/weighted-family-review-summary.json

@@ -1,0 +1,10 @@
+First occupied positions for P and N: [1, 6, 10] [2, 3, 5]
+Certified decimal prefix for P - N: 0.1020113348178103647430363939318243515436
+Both neighbors vanish at dilations 1 and 2 for 199 (sign -1).
+Both neighbors vanish at dilations 1 and 2 for 649 (sign +1).
+Lambert coefficient identity and even-squarefree reindexing through 2048.
+Square classes, the two prime-square weights, and both exact 5-adic exponents agree.
+Class 3 mod 5, dilations (2, 3, 4), sign -1, L=2: prime ell=609257083, center x=1218514166, offset primes=[7, 11, 13, 17].
+Class 3 mod 5, dilations (2, 3, 4), sign +1, L=2: prime ell=96665647339, center x=1353319062746, offset primes=[11, 13, 17, 19].
+All 26 nonconstant monomials give full rank on 26 nonzero ternary triples modulo 101.
+Verified 1026 simple-root lifting steps, each with precisely q-1 exact-exponent lifts.
