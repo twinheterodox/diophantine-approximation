@@ -78,6 +78,10 @@ For the earlier √3 paper, an independent mathematical audit on 13 November 202
 
 The published file hashes can be checked with `sha256sum -c SHA256SUMS`.
 
+## Lean
+
+The [√3 formalization](https://github.com/twinheterodox/diophantine-approximation/blob/f56bb8fd3778c571d46fa60a40efb7134f4f97de/weighted-reciprocal-growth/lean/README.md) proves Theorems 1.1 and 1.2, including the extension to positive integer numerators. The supplement gives the exact statements and verification commands for Lean 4.36.0 and Mathlib.
+
 ## License
 
 The repository is distributed under the [Apache License 2.0](LICENSE).

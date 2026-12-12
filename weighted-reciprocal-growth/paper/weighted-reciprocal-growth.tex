@@ -405,6 +405,16 @@ Theorem~\ref{thm:strict}. \qed
 An independent mathematical audit (13 November 2026) found no error or
 missing hypothesis in the underlying proof. This was not formal verification.
 
+\section*{Lean}
+
+Lean~4.36.0 with Mathlib verifies Theorems~\ref{thm:strict}
+and~\ref{thm:general}. The formal proof treats the weights
+$(2,1)$ as the sum of two blocks of lengths one and two.
+It bounds the normalized logarithms by selecting a term
+in each cleared tail. The
+\href{https://github.com/twinheterodox/diophantine-approximation/blob/f56bb8fd3778c571d46fa60a40efb7134f4f97de/weighted-reciprocal-growth/lean/README.md}{Lean supplement}
+contains the statements, proofs and build instructions.
+
 \begin{thebibliography}{9}
 \bibitem{BKKKZ}
 K.~Barreto, J.~Kang, S.-h.~Kim, V.~Kova\v{c} and S.~Zhang,

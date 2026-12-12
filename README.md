@@ -5,7 +5,7 @@ Project-owned material is available under the [Apache License, Version 2.0](LICE
 ## Reciprocal series and digit expansions
 
 - [Growth criteria for reciprocal series with nonincreasing weights](weighted-reciprocal-growth/output/pdf/weighted-family-growth.pdf) · [Source and checks](weighted-reciprocal-growth/)
-- [A √3 growth criterion for weighted reciprocal series](weighted-reciprocal-growth/output/pdf/weighted-reciprocal-growth.pdf) · [Source and checks](weighted-reciprocal-growth/)
+- [A √3 growth criterion for weighted reciprocal series](weighted-reciprocal-growth/output/pdf/weighted-reciprocal-growth.pdf) · [Source and checks](weighted-reciprocal-growth/) · [Lean](https://github.com/twinheterodox/diophantine-approximation/blob/f56bb8fd3778c571d46fa60a40efb7134f4f97de/weighted-reciprocal-growth/lean/README.md)
 - [Linear independence of Möbius digit sums](mobius-sign-digits/output/pdf/mobius-sign-digits.pdf) · [Source and checks](mobius-sign-digits/README.md)
 
 ## Continued fractions
