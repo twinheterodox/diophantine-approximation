@@ -1,0 +1,23 @@
+{
+  "challenge_module": "MobiusDigitsChallenge",
+  "solution_module": "MobiusDigitsSolution",
+  "theorem_names": [
+    "MobiusDigits.binary_independent",
+    "MobiusDigits.binary_difference",
+    "MobiusDigits.signs",
+    "MobiusDigits.vanishes",
+    "MobiusDigits.independence",
+    "MobiusDigits.supported_iff",
+    "MobiusDigits.isolated",
+    "MobiusDigits.neighbors",
+    "MobiusDigits.mu",
+    "MobiusDigits.mu_sq",
+    "MobiusDigits.disk"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

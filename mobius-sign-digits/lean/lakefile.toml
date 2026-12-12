@@ -1,0 +1,23 @@
+name = "mobius-sign-digits"
+version = "0.1.0"
+keywords = ["math"]
+defaultTargets = ["MobiusDigits"]
+
+[leanOptions]
+pp.unicode.fun = true
+relaxedAutoImplicit = false
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "MobiusDigits"
+
+[[lean_lib]]
+name = "MobiusDigitsSolution"
+
+[[lean_lib]]
+name = "MobiusDigitsChallenge"
