@@ -1,11 +1,12 @@
 {
   "title": "Linear independence of Möbius digit sums",
   "author": "twinheterodox",
-  "edition": "December 6, 2026",
+  "edition": "December 6, 2026 and updated with the Lean formalization",
   "source": "paper/mobius-sign-digits.tex",
   "output": "output/pdf/mobius-sign-digits.pdf",
   "pages": 7,
   "compiler": "pdfTeX 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian)",
   "build": "Two pdfLaTeX passes via make in a fresh directory reproduced the reader PDF byte for byte. The final log contained no unresolved references or box warnings.",
-  "verification": "The Python 3.14.4 standard-library checker reproduced checks/expected.txt in the clean build. All seven rendered pages were inspected. All 24 internal PDF links resolved and all 38 link annotations covered visibly colored text. The title fit on one line, the PDF author was twinheterodox, and qpdf reported no syntax or stream-encoding errors."
+  "verification": "The example checker and both independent audits reproduced their recorded outputs. The revised PDF built identically twice, passed qpdf and contains the pinned proof link.",
+  "lean": "https://github.com/twinheterodox/diophantine-approximation/blob/a1ffa0704a2f5971dd56e246d657dbdf6b4b5be6/mobius-sign-digits/lean/README.md"
 }

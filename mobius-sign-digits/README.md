@@ -51,6 +51,12 @@ The bear glyph is Twemoji artwork by Twitter, Inc. and other contributors
 (<https://github.com/twitter/twemoji>), licensed under CC BY 4.0
 (<https://creativecommons.org/licenses/by/4.0/>).
 
+## Lean formalization
+
+[Hexagon 2612.00624v1](https://hexagonmath.org/2612.00624v1) · [Proof guide and statements](https://github.com/twinheterodox/diophantine-approximation/blob/a1ffa0704a2f5971dd56e246d657dbdf6b4b5be6/mobius-sign-digits/lean/README.md)
+
+Lean proves the independence of $1,P,N$ over the rationals and the irrationality of $P-tN$ for every rational $t$. It also covers the Pisot base extension in Theorem 1 and the vanishing and joint independence results in Theorem 2.
+
 ## License
 
 Project-owned material in this repository, including the corresponding files
