@@ -7,6 +7,12 @@ Suppose an irrational has infinitely many convergents $P/q$ for which the prime 
 
 At the fixed convergent $65{,}536/59{,}049$, the least possible $Q$ has 5,921 digits if only 2 is allowed. Allowing 5 as well reduces the minimum to 19 digits. Figure 1 shows the exponent pairs for this example. [Figure source](paper/figures/signed-product-exponents.tex) · [Supplementary continued-fraction diagram (PDF)](output/pdf/continued-fraction-branches.pdf)
 
+## Lean formalization
+
+[Hexagon 2611.01033v1](https://hexagonmath.org/2611.01033v1) · [Proof guide and statements](https://github.com/twinheterodox/diophantine-approximation/blob/fad5edb2253d9ace8b59e1b362e496579614f88e/smooth-neighboring-convergents/lean/README.md)
+
+Lean checks the two growth regimes, constructs consecutive convergents in dense sets of irrationals, compares the least signed product with successor denominators, and bounds the lower-limit exponent by $1/2$. The exact-product and endpoint results use a positive lower-limit exponent. Its positivity comes from an external estimate of Marques.
+
 ## Reproduce the finite checks
 
 Run the following commands from this paper’s directory with Python 3. They use only the standard library.
