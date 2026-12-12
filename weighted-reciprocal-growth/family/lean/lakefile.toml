@@ -1,0 +1,23 @@
+name = "weighted-family-growth"
+version = "0.1.0"
+defaultTargets = ["FamilyGrowth"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[require]]
+name = "weighted-reciprocal-growth"
+path = "../../lean"
+
+[[lean_lib]]
+name = "FamilyGrowth"
+
+[[lean_lib]]
+name = "FamilyGrowthChallenge"
+roots = ["FamilyGrowthChallenge"]
+
+[[lean_lib]]
+name = "FamilyGrowthSolution"
+roots = ["FamilyGrowthSolution"]

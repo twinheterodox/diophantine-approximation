@@ -1,0 +1,16 @@
+{
+  "challenge_module": "FamilyGrowthChallenge",
+  "solution_module": "FamilyGrowthSolution",
+  "theorem_names": [
+    "FamilyGrowth.general",
+    "FamilyGrowth.strict",
+    "FamilyGrowth.roots",
+    "FamilyGrowth.products"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

@@ -1,0 +1,82 @@
+version: "v0.4"
+
+project:
+  name: Growth criteria for reciprocal series with nonincreasing weights
+  description: >-
+    For nonincreasing positive weights the base c is determined by
+    (c−1)² Σ wⱼ cʲ = w₀. Both irrationality criteria and both comparisons
+    of growth bases are formalized.
+  authors: [twinheterodox]
+  license: Apache-2.0
+  responsible_maintainers: [twinheterodox]
+
+repository:
+  role: substantive-development
+
+classification:
+  arxiv: [math.NT]
+  msc2020: ["11J72"]
+
+sources:
+  - title: Growth criteria for reciprocal series with nonincreasing weights
+    authors: [twinheterodox]
+    id: "https://hexagonmath.org/2611.00440v1"
+    type: paper
+    relationship: formalizes
+    license: CC-BY-4.0
+
+status:
+  scope: >-
+    Theorems 1.1 and 1.2 and Propositions 4.1 and 4.2. The comparison
+    with the earlier base applies to any specified roots above one.
+    The Challenge contains statement templates with proof placeholders.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+
+automation:
+  methods:
+    - method: agent
+      models: []
+      framework: OpenAI Codex
+      tool_setup: >-
+        Local proof development with Lean, Mathlib and Comparator.
+        The proof imports the shared results from the √3 project.
+  spend_usd: not tracked
+
+fidelity:
+  divergences: >-
+    Index i denotes n = i + 1. Weights are functions restricted to the
+    first d indices. The proof decomposes weights into blocks and uses
+    the shared cleared-tail argument. In Proposition 4.2 the maximum may
+    be replaced by an upper bound m, with equality forcing every vᵢ = m.
+    The polynomial identity is required at every real x.
+
+review:
+  status: self-assessed
+  notes: >-
+    Lean and Mathlib are pinned to 4.36.0. The Challenge states the
+    results independently of the proof library.
+
+alignment:
+  namespace: FamilyGrowth
+  statements:
+    - source: Theorem 1.2
+      lean: FamilyGrowth.general
+      module: FamilyGrowthSolution
+      status: proved
+    - source: Theorem 1.1
+      lean: FamilyGrowth.strict
+      module: FamilyGrowthSolution
+      status: proved
+    - source: Proposition 4.1
+      lean: FamilyGrowth.roots
+      module: FamilyGrowthSolution
+      status: proved
+    - source: Proposition 4.2
+      lean: FamilyGrowth.products
+      module: FamilyGrowthSolution
+      status: proved
+
+acknowledgements: >-
+  Prepared with Codex using Lean and Mathlib.

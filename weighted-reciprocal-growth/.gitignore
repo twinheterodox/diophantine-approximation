@@ -22,3 +22,6 @@
 !/verification/audit-summary.json
 !/verification/weighted-family-review-summary.json
 !/lean/
+!/family/
+/family/*
+!/family/lean/
