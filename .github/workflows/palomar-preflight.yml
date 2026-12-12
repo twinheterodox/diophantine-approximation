@@ -1,0 +1,22 @@
+name: Palomar preflight for weighted reciprocal growth
+
+on:
+  push:
+    branches: [palomar-preflight-sqrt3-f56bb8f]
+    paths: [.github/workflows/palomar-preflight.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+    with:
+      repository: twinheterodox/diophantine-approximation
+      commit: f56bb8fd3778c571d46fa60a40efb7134f4f97de
+      pipeline_commit: e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+      request_id: sqrt3f56bb8f
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: >-
+        {"project_path":"weighted-reciprocal-growth/lean","comparator_config_path":"weighted-reciprocal-growth/lean/comparator.json","authorization_relationship":"I am a responsible author or maintainer"}
