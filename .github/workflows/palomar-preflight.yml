@@ -1,0 +1,22 @@
+name: Palomar preflight for mobius sign digits
+
+on:
+  push:
+    branches: [palomar-preflight-mobiu-a1ffa07]
+    paths: [.github/workflows/palomar-preflight.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+    with:
+      repository: twinheterodox/diophantine-approximation
+      commit: a1ffa0704a2f5971dd56e246d657dbdf6b4b5be6
+      pipeline_commit: e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+      request_id: mobiua1ffa07
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: >-
+        {"project_path":"mobius-sign-digits/lean","comparator_config_path":"mobius-sign-digits/lean/comparator.json","authorization_relationship":"I am a responsible author or maintainer"}
