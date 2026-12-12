@@ -8,7 +8,7 @@ This repository contains two papers on irrationality criteria based on growth, w
 
 **Growth criteria for reciprocal series with nonincreasing weights**
 
-[Read the paper (PDF, 9 pages)](output/pdf/weighted-family-growth.pdf) · [LaTeX source](paper/weighted-family-growth.tex)
+[Read the paper (PDF, 9 pages)](output/pdf/weighted-family-growth.pdf) · [LaTeX source](paper/weighted-family-growth.tex) · [Hexagon 2611.00440v1](https://hexagonmath.org/2611.00440v1)
 
 Fix positive integer weights $w_0\ge\cdots\ge w_{d-1}$ with total weight at least two, and define $c>1$ by
 
@@ -79,6 +79,8 @@ For the earlier √3 paper, an independent mathematical audit on 13 November 202
 The published file hashes can be checked with `sha256sum -c SHA256SUMS`.
 
 ## Lean
+
+The [nonincreasing-weights formalization](https://github.com/twinheterodox/diophantine-approximation/blob/27e7211d6666328bf2be5e00ea3e0638eacf15a7/weighted-reciprocal-growth/family/lean/README.md) proves Theorems 1.1 and 1.2 and Propositions 4.1 and 4.2. It reuses the block criterion from the earlier paper.
 
 The [√3 formalization](https://github.com/twinheterodox/diophantine-approximation/blob/f56bb8fd3778c571d46fa60a40efb7134f4f97de/weighted-reciprocal-growth/lean/README.md) proves Theorems 1.1 and 1.2, including the extension to positive integer numerators. The supplement gives the exact statements and verification commands for Lean 4.36.0 and Mathlib.
 

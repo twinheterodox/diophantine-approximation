@@ -585,6 +585,16 @@ deciding irrationality for an individual series.
 An independent audit found no gap in the stated theorems and propositions.
 This was not formal verification.
 
+\section*{Lean}
+
+Lean~4.36.0 with Mathlib verifies Theorems~\ref{thm:strict}
+and~\ref{thm:general} and Propositions~\ref{prop:roots}
+and~\ref{prop:products}. The formal proof writes the weights
+as a sum of constant blocks and applies the block criterion
+from the formalization of the $\sqrt{3}$ case. The
+\href{https://github.com/twinheterodox/diophantine-approximation/blob/27e7211d6666328bf2be5e00ea3e0638eacf15a7/weighted-reciprocal-growth/family/lean/README.md}{Lean supplement}
+contains the statements, proofs and build instructions.
+
 \begin{thebibliography}{9}
 \bibitem{BKKKZ}
 K.~Barreto, J.~Kang, S.-h.~Kim, V.~Kova\v{c} and S.~Zhang,
