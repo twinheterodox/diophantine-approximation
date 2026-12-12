@@ -1,0 +1,22 @@
+name: Palomar preflight for smooth neighboring convergents
+
+on:
+  push:
+    branches: [palomar-preflight-smooc-fad5edb]
+    paths: [.github/workflows/palomar-preflight.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+    with:
+      repository: twinheterodox/diophantine-approximation
+      commit: fad5edb2253d9ace8b59e1b362e496579614f88e
+      pipeline_commit: e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+      request_id: smoocfad5edb
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: >-
+        {"project_path":"smooth-neighboring-convergents/lean","comparator_config_path":"smooth-neighboring-convergents/lean/comparator.json","authorization_relationship":"I am a responsible author or maintainer"}
