@@ -1,0 +1,188 @@
+version: v0.4
+project:
+  name: Smooth convergents and the size of the next denominator
+  description: Linear and square-root growth for the logarithm of the next smooth denominator
+    at prime-power levels, a uniform comparison with signed products and exact realization
+    along selected levels given a positive lower-limit exponent.
+  authors:
+  - twinheterodox
+  license: Apache-2.0
+  responsible_maintainers:
+  - twinheterodox
+repository:
+  role: substantive-development
+classification:
+  arxiv:
+  - math.NT
+  msc2020:
+  - 11J70
+  - 11A55
+  - 11J82
+sources:
+- title: Smooth convergents and the size of the next denominator
+  authors:
+  - twinheterodox
+  id: https://hexagonmath.org/2611.01033v1
+  type: paper
+  relationship: formalizes
+  license: CC-BY-4.0
+- title: A note on the Hausdorff dimension of some liminf sets appearing in simultaneous Diophantine
+    approximation
+  authors:
+  - F. Adiceam
+  id: https://arxiv.org/abs/1209.6500v1
+  type: paper
+  relationship: background
+  note: Earlier continued fraction construction with prescribed prime supports.
+- title: Some arithmetical properties of convergents to algebraic numbers
+  authors:
+  - Y. Bugeaud
+  - K. D. Nguyen
+  id: https://doi.org/10.2140/pjm.2023.326.17
+  type: paper
+  relationship: background
+  note: Background on prime support restrictions.
+- title: Approximation lattices of p-adic numbers
+  authors:
+  - B. M. M. de Weger
+  id: https://doi.org/10.1016/0022-314X(86)90059-4
+  type: paper
+  relationship: background
+  note: Precedent for changes of direction in a sequence of planar lattices.
+- title: Some arithmetical properties of the convergents of a continued fraction
+  authors:
+  - P. Erdős
+  - K. Mahler
+  id: https://doi.org/10.1112/jlms/s1-14.1.12
+  type: paper
+  relationship: background
+  note: Source of the original question.
+- title: On a problem of Erdős and Mahler concerning continued fractions
+  authors:
+  - J. Lelis
+  - D. Marques
+  id: https://doi.org/10.1017/S0004972716000770
+  type: paper
+  relationship: background
+  note: Background on spacing restrictions.
+- title: A neighbouring-denominator variant of the Erdős–Mahler conjecture
+  authors:
+  - D. Marques
+  id: https://arxiv.org/abs/2608.26455v2
+  type: paper
+  relationship: background
+  note: Source of the lower estimate giving positivity of the exponent. Positivity is an explicit
+    hypothesis in the exact realization result.
+- title: A counterexample to the Erdős–Mahler conjecture
+  authors:
+  - D. Marques
+  id: https://arxiv.org/abs/2611.13604v1
+  type: paper
+  relationship: background
+  note: Background on the conjecture without next-denominator restrictions.
+- title: P-adic logarithmic forms and group varieties III
+  authors:
+  - K. Yu
+  id: https://doi.org/10.1515/FORUM.2007.009
+  type: paper
+  relationship: background
+  note: Background for effective frequency bounds outside the scope of this project.
+status:
+  scope: Fourteen targets. Includes both prime-power growth regimes and their dense G-delta
+    conclusions, a power comparison for signed products, an upper bound for the lower-limit
+    exponent and exact realization under explicit exponent hypotheses. Only the independent
+    Challenge has proof placeholders.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI Codex
+    models:
+    - GPT-6.2-Astra max
+    tool_setup: Developed the mathematical arguments, draft and finite checkers under human
+      direction. Two AI reviewers checked the main proofs and a separate audit supplied the
+      reduction for general supports. See https://hexagonmath.org/2611.01033v1#provenance
+  - method: agent
+    models: []
+    framework: OpenAI Codex
+    tool_setup: Local proof development with Lean, Mathlib and Comparator.
+  spend_usd: not tracked
+  notes: The first entry covers the mathematical work reported in the paper. The second covers
+    the subsequent Lean formalization.
+fidelity:
+  divergences: The inequalities are formulated for signed congruences. The construction gives
+    open sets of consecutive Real.convergent values with reduced denominators. We use the lattice
+    for residue plus one and double signed solutions. For exact realization, Exponent specifies
+    a given lower limit and the positive lower bound supplied by the external estimate of Marques
+    is assumed. The upper bound one half is proved. The endpoint estimate uses arbitrary positive
+    tolerances. The converse cylinder criterion, the effective frequency bound, the general
+    support corollaries and the numerical examples are outside the checked targets.
+review:
+  status: self-assessed
+  notes: Lean and Mathlib are pinned to 4.36.0. The Challenge states the results independently
+    of the proof library.
+alignment:
+  namespace: SmoothConvergents
+  statements:
+  - source: Lemma 2.1, open neighborhood of consecutive convergents
+    lean: SmoothConvergents.patch
+    module: SmoothConvergentsSolution
+    status: proved
+  - source: Lemma 2.2, bound for a rational unit in numerator and denominator form
+    lean: SmoothConvergents.unit_bound
+    module: SmoothConvergentsSolution
+    status: proved
+  - source: Section 2, bounded secondary exponent
+    lean: SmoothConvergents.numerator
+    module: SmoothConvergentsSolution
+    status: proved
+  - source: Lemma 3.1, lattice covering in integer coordinates
+    lean: SmoothConvergents.covering
+    module: SmoothConvergentsSolution
+    status: proved
+  - source: Lemma 3.1 and Theorem 1.1(ii), balanced levels
+    lean: SmoothConvergents.balanced
+    module: SmoothConvergentsSolution
+    status: proved
+  - source: Theorem 1.1(i), linear lower bound
+    lean: SmoothConvergents.linear_lower
+    module: SmoothConvergentsSolution
+    status: proved
+  - source: Theorem 1.1(i), dense G-delta realization
+    lean: SmoothConvergents.one_prime
+    module: SmoothConvergentsSolution
+    status: proved
+  - source: Theorem 1.1(ii), uniform square-root estimates
+    lean: SmoothConvergents.scales
+    module: SmoothConvergentsSolution
+    status: proved
+  - source: Theorem 1.1(ii), dense G-delta realization
+    lean: SmoothConvergents.two_primes
+    module: SmoothConvergentsSolution
+    status: proved
+  - source: Section 4, existence of the signed minimum
+    lean: SmoothConvergents.has_minimum
+    module: SmoothConvergentsSolution
+    status: proved
+  - source: Theorem 4.1, constant-factor comparison in power form
+    lean: SmoothConvergents.transfer
+    module: SmoothConvergentsSolution
+    status: proved
+  - source: Corollary 4.2, upper bound for the exponent
+    lean: SmoothConvergents.half
+    module: SmoothConvergentsSolution
+    status: proved
+  - source: Theorem 5.1, selected levels and exact-product realization given a positive exponent
+    lean: SmoothConvergents.exact_minimum
+    module: SmoothConvergentsSolution
+    status: proved
+  - source: Theorem 5.1(i), endpoint estimate from exact divisors
+    lean: SmoothConvergents.endpoint
+    module: SmoothConvergentsSolution
+    status: proved
+acknowledgements: Prepared with Codex using Lean and Mathlib.

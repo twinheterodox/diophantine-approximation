@@ -1,0 +1,26 @@
+{
+  "challenge_module": "SmoothConvergentsChallenge",
+  "solution_module": "SmoothConvergentsSolution",
+  "theorem_names": [
+    "SmoothConvergents.patch",
+    "SmoothConvergents.unit_bound",
+    "SmoothConvergents.numerator",
+    "SmoothConvergents.covering",
+    "SmoothConvergents.balanced",
+    "SmoothConvergents.linear_lower",
+    "SmoothConvergents.one_prime",
+    "SmoothConvergents.scales",
+    "SmoothConvergents.two_primes",
+    "SmoothConvergents.has_minimum",
+    "SmoothConvergents.transfer",
+    "SmoothConvergents.half",
+    "SmoothConvergents.exact_minimum",
+    "SmoothConvergents.endpoint"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
