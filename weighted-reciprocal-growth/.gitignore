@@ -21,3 +21,4 @@
 /verification/*
 !/verification/audit-summary.json
 !/verification/weighted-family-review-summary.json
+!/lean/
