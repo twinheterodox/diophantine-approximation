@@ -592,14 +592,14 @@ python3 checks/independent-checks.py
 \end{verbatim}
 
 \section*{Lean}
-The \href{https://github.com/twinheterodox/diophantine-approximation/blob/76f933c3ef392513f58749708534e0b059618830/smooth-neighboring-convergents/lean/README.md}{Lean formalization} proves the linear and square-root
-bounds for signed products and constructs consecutive convergents in
-both cases. It proves the corresponding dense \(G_\delta\) statements,
-the comparison in Theorem~\ref{th:transfer} in power form, and
-\(\alpha\le 1/2\). Given a positive lower-limit exponent, it also checks
-the choice of levels, exact realization and the endpoint estimate in
-Theorem~\ref{th:exact}. The proof of positivity using
-\cite[Lemma~2.2]{marques} remains external.
+The \href{https://github.com/twinheterodox/diophantine-approximation/blob/4ba2f3f4f0450e34f5304bf8d7267ff77acf9f44/smooth-neighboring-convergents/lean/README.md}{Lean~4 formalization} proves the two growth regimes, the
+congruence criterion, the comparison in Theorem~\ref{th:transfer} and
+exact realization in Theorem~\ref{th:exact}. It also proves the
+two- and three-prime bounds and checks both numerical examples.
+A direct interpolation argument for fixed primes gives strict
+positivity of \(\alpha\) and an effective bound on changes of shortest
+direction. The upper bound \(\alpha\le 1/2\) follows from
+Theorem~\ref{th:scales}.
 
 \begin{thebibliography}{9}
 \small\raggedright
