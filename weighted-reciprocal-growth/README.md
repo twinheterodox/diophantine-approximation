@@ -80,7 +80,7 @@ The published file hashes can be checked with `sha256sum -c SHA256SUMS`.
 
 ## Lean
 
-The [nonincreasing-weights formalization](https://github.com/twinheterodox/diophantine-approximation/blob/27e7211d6666328bf2be5e00ea3e0638eacf15a7/weighted-reciprocal-growth/family/lean/README.md) proves Theorems 1.1 and 1.2 and Propositions 4.1 and 4.2. It reuses the block criterion from the earlier paper.
+The [nonincreasing-weights formalization](https://github.com/twinheterodox/diophantine-approximation/blob/2025b84fd084e123d779982954d60cb69876fce0/weighted-reciprocal-growth/family/lean/README.md) proves Theorems 1.1 and 1.2 and Propositions 4.1 and 4.2. It also proves the staircase formula and the cube root example. It reuses the block criterion from the earlier paper.
 
 The [√3 formalization](https://github.com/twinheterodox/diophantine-approximation/blob/f56bb8fd3778c571d46fa60a40efb7134f4f97de/weighted-reciprocal-growth/lean/README.md) proves Theorems 1.1 and 1.2, including the extension to positive integer numerators. The supplement gives the exact statements and verification commands for Lean 4.36.0 and Mathlib.
 
