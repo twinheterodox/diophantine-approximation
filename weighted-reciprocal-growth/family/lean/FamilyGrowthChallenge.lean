@@ -59,4 +59,12 @@ theorem products (d : ℕ) (hd : 0 < d) (w : ℕ → ℕ)
     c ≤ ρ ∧ (c = ρ → g = 0 ∧ (∀ i < k, v i = m) ∧ ∀ i < d, w i = w 0) := by
   sorry
 
+theorem staircase (d : ℕ) (hd : 0 < d) (c : ℝ) (hc : 1 < c) :
+    (c-1)^2 * poly d (fun i => d-i) c = (d:ℝ) ↔ c = (d+1:ℝ) ^ (1/(d:ℝ)) := by
+  sorry
+
+theorem three_two_one (c : ℝ) (hc : 1 < c) :
+    (c-1)^2 * (3 + 2*c + c^2) = 3 ↔ c = (4:ℝ) ^ (1/(3:ℝ)) := by
+  sorry
+
 end FamilyGrowth

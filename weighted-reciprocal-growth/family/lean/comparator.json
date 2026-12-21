@@ -5,7 +5,9 @@
     "FamilyGrowth.general",
     "FamilyGrowth.strict",
     "FamilyGrowth.roots",
-    "FamilyGrowth.products"
+    "FamilyGrowth.products",
+    "FamilyGrowth.staircase",
+    "FamilyGrowth.three_two_one"
   ],
   "definition_names": [],
   "permitted_axioms": [

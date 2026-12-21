@@ -1,3 +1,3 @@
 module
 
-public import FamilyGrowth.Products
+public import FamilyGrowth.Staircase
