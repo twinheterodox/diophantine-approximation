@@ -1,0 +1,22 @@
+name: Palomar preflight for curve periods and digit expansions
+
+on:
+  push:
+    branches: [palomar-preflight-curve-25944ef]
+    paths: [.github/workflows/palomar-preflight.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+    with:
+      repository: twinheterodox/diophantine-approximation
+      commit: 25944ef4c0d395842d35b68da86f5e27894f5aa8
+      pipeline_commit: e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+      request_id: curve25944ef
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: >-
+        {"project_path":"curve-periods-and-digits/lean","comparator_config_path":"curve-periods-and-digits/lean/comparator.json","authorization_relationship":"I am a responsible author or maintainer"}
