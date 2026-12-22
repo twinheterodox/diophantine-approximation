@@ -1,0 +1,22 @@
+{
+  "challenge_module": "CurveDigitsChallenge",
+  "solution_module": "CurveDigitsSolution",
+  "theorem_names": [
+    "CurveDigits.linearDisjoint",
+    "CurveDigits.withEdits",
+    "CurveDigits.independenceOverPeriods",
+    "CurveDigits.adjoiningPi",
+    "CurveDigits.binaryDecimalPi",
+    "CurveDigits.commonPrefixes",
+    "CurveDigits.commonEdits",
+    "CurveDigits.readLength",
+    "CurveDigits.editDistance",
+    "CurveDigits.sqrtPi"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

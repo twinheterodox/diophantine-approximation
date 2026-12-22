@@ -1,0 +1,260 @@
+version: v0.4
+project:
+  name: Curve periods and low-complexity digit expansions
+  description: Conditional reduction of Theorems 1 and 3, the edited-generator extension, the finite statements
+    of Corollary 2 including the binary and decimal case, and both conclusions of Corollary 4 including the decimal
+    reading bound for √π.
+  authors:
+  - twinheterodox
+  license: Apache-2.0
+  responsible_maintainers:
+  - twinheterodox
+repository:
+  role: substantive-development
+classification:
+  arxiv:
+  - math.NT
+  msc2020:
+  - 11J81
+  - 11J91
+  - 68R15
+sources:
+- title: Curve periods and low-complexity digit expansions
+  authors:
+  - twinheterodox
+  type: paper
+  relationship: formalizes
+  id: https://github.com/twinheterodox/diophantine-approximation/blob/9f4092ecfde9b0cee1c78cc6572ed172e95c2a26/curve-periods-and-digits/paper/curve-periods-and-digits.tex
+  note: 22 December 2026 manuscript, paper/curve-periods-and-digits.tex in the paper directory. TeX SHA-256 fde34294261f2e96bda3898de059d55cbfaad92a416f642304d2338ecf03d94c.
+    PDF SHA-256 44d604ce5305e6773081f1e0d04cfbb29f564576fbf7436879eb35c453015378.
+- title: Arithmetic tensor geometry, periods and transcendence
+  authors:
+  - OpenAI
+  type: paper
+  relationship: background
+  id: https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/Transcendence/CurvePeriods/ApproximationAndSubspace.lean
+  note: Family 382. Definition of curvePeriodField and statement of integer_subspace.
+- title: Complexity of algebraic-base expansions, algebraic independence, and Mahler's 3/2 problem
+  authors:
+  - Shiwei Chen
+  type: paper
+  relationship: background
+  id: https://hexagonmath.org/2612.03991v1
+  note: Lemma 2.1, Theorem 3 and the sequence construction in Section 4 including Lemma 4.2.
+- title: Transcendence of automatic numbers over the field of curve periods
+  authors:
+  - M. R. P. von Liechtenstein
+  type: paper
+  relationship: background
+  id: https://doi.org/10.5281/zenodo.25297138
+  note: Version 2, §§2–3. Shifted copies and elimination at all precisions. The present package proves its own estimates.
+- title: Linear equations in variables which lie in a multiplicative group
+  authors:
+  - J.-H. Evertse
+  - H. P. Schlickewei
+  - W. M. Schmidt
+  type: paper
+  relationship: background
+  id: https://annals.math.princeton.edu/2002/155-3/p04
+  note: Theorem 1.1 underlies monomial independence in the sequence construction. This property is included in SequenceFields.
+- title: Über die Zahl π
+  authors:
+  - Ferdinand Lindemann
+  type: paper
+  relationship: background
+  note: 1882. Transcendence of π.
+related_formalizations:
+- id: https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/Transcendence/CurvePeriods/ApproximationAndSubspace.lean
+  relationship: Adapted the field definition and specialized the integer_subspace statement. No upstream proof is
+    imported.
+status:
+  scope: Conditional reduction of Theorems 1 and 3, the edited-generator extension, the finite statements of Corollary
+    2 including the binary and decimal case, and both conclusions of Corollary 4 including the decimal reading bound
+    for √π. All targets assume IntegerST periods, SequenceFields and FactorLemma. Corollary 2 also assumes IndependentSeries.
+    Adjoining π requires its membership in the field and transcendence. The √π application requires membership of
+    π. Outside scope are the following items. Opening floor-sequence constructions and the Hecke–Mahler application.
+    The simultaneous infinite family indexed by all prime bases in Corollary 2. Section 2.1 overwrite construction
+    and its sharp order of growth. Appendix A direct decomposition with sharper explicit bounds. Numerical examples
+    and finite computational checks.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI Codex
+    tool_setup: The manuscript credits Codex for preparation. The account of the separate AI manuscript review and finite checks appears at
+      https://github.com/twinheterodox/diophantine-approximation/blob/9f4092ecfde9b0cee1c78cc6572ed172e95c2a26/curve-periods-and-digits/review/README.md
+      and predates the Lean package.
+  - method: agent
+    framework: OpenAI Codex
+    models:
+    - GPT-6
+    tool_setup: Developed the proofs, prepared the standalone statements and checked the manuscript correspondence
+      using Lean and Mathlib. Used scripts to generate matching declarations and run the axiom audit and Comparator.
+  spend_usd: not tracked
+  notes: The mathematical assumptions are explicit theorem parameters. The Challenge has ten statement placeholders.
+    The proof library and Solution have none.
+fidelity:
+  divergences: The curve-period field is given over ℚ by restriction of scalars. Digit words use the floor convention.
+    Finite comparison words use arbitrary digit extensions, and only the prefix is tested. Natural bounds absorb
+    finitely many real constants by rounding up. The common scales are quantified by arbitrarily large simultaneous
+    lower bounds. SequenceFields combines construction properties adapted from Chen, including the lift and product
+    formula. This premise is separate from the proved passage from the integer Subspace Theorem to the limiting
+    inequality. The proof uses Chen’s finite decomposition in place of Appendix A.
+review:
+  status: self-assessed
+  notes: Lean 4.36.0, Mathlib 4.36.0. The statement module imports only Mathlib. Upstream proofs of the additional
+    inputs are outside this verification.
+alignment:
+  namespace: CurveDigits
+  statements:
+  - source: Theorem 1
+    lean: CurveDigits.linearDisjoint
+    module: CurveDigitsSolution
+    status: conditional
+    hypotheses:
+    - IntegerST periods. Independent archimedean forms over the curve-period field and coordinate forms at each
+      selected prime give a finite rational hyperplane cover of small nonzero integer solutions.
+    - SequenceFields. At every divergent scale and finite bound on bases, assume the sequence field, ordered independent
+      units, bounded sequence map, clearing of denominators, integer representatives and simultaneous root limits
+      specified by Frame, Reader and Lifts.
+    - FactorLemma. At 1/b, rational words over a fixed finite alphabet with at most Cn factors at scale n admit
+      uniformly bounded weights with denominators at most D^n and at most D starts per aligned n-window, counting
+      multiplicity.
+  - source: Abstract and consequence of Theorem 3(ii)
+    lean: CurveDigits.withEdits
+    module: CurveDigitsSolution
+    status: conditional
+    hypotheses:
+    - IntegerST periods. Independent archimedean forms over the curve-period field and coordinate forms at each
+      selected prime give a finite rational hyperplane cover of small nonzero integer solutions.
+    - SequenceFields. At every divergent scale and finite bound on bases, assume the sequence field, ordered independent
+      units, bounded sequence map, clearing of denominators, integer representatives and simultaneous root limits
+      specified by Frame, Reader and Lifts.
+    - FactorLemma. At 1/b, rational words over a fixed finite alphabet with at most Cn factors at scale n admit
+      uniformly bounded weights with denominators at most D^n and at most D starts per aligned n-window, counting
+      multiplicity.
+  - source: Corollary 2, finite family
+    lean: CurveDigits.independenceOverPeriods
+    module: CurveDigitsSolution
+    status: conditional
+    hypotheses:
+    - IntegerST periods. Independent archimedean forms over the curve-period field and coordinate forms at each
+      selected prime give a finite rational hyperplane cover of small nonzero integer solutions.
+    - SequenceFields. At every divergent scale and finite bound on bases, assume the sequence field, ordered independent
+      units, bounded sequence map, clearing of denominators, integer representatives and simultaneous root limits
+      specified by Frame, Reader and Lifts.
+    - FactorLemma. At 1/b, rational words over a fixed finite alphabet with at most Cn factors at scale n admit
+      uniformly bounded weights with denominators at most D^n and at most D starts per aligned n-window, counting
+      multiplicity.
+    - IndependentSeries. For multiplicatively independent nonzero rational arguments of modulus below one, linear-complexity
+      rational sequences over finite alphabets with transcendental series values give algebraically independent
+      values over ℚ.
+  - source: Corollary 2, adjoining π
+    lean: CurveDigits.adjoiningPi
+    module: CurveDigitsSolution
+    status: conditional
+    hypotheses:
+    - IntegerST periods. Independent archimedean forms over the curve-period field and coordinate forms at each
+      selected prime give a finite rational hyperplane cover of small nonzero integer solutions.
+    - SequenceFields. At every divergent scale and finite bound on bases, assume the sequence field, ordered independent
+      units, bounded sequence map, clearing of denominators, integer representatives and simultaneous root limits
+      specified by Frame, Reader and Lifts.
+    - FactorLemma. At 1/b, rational words over a fixed finite alphabet with at most Cn factors at scale n admit
+      uniformly bounded weights with denominators at most D^n and at most D starts per aligned n-window, counting
+      multiplicity.
+    - IndependentSeries. For multiplicatively independent nonzero rational arguments of modulus below one, linear-complexity
+      rational sequences over finite alphabets with transcendental series values give algebraically independent
+      values over ℚ.
+    - The complex image of π belongs to the curve-period field.
+    - The complex image of π is transcendental over ℚ.
+  - source: Abstract and Corollary 2, binary and decimal case
+    lean: CurveDigits.binaryDecimalPi
+    module: CurveDigitsSolution
+    status: conditional
+    hypotheses:
+    - IntegerST periods. Independent archimedean forms over the curve-period field and coordinate forms at each
+      selected prime give a finite rational hyperplane cover of small nonzero integer solutions.
+    - SequenceFields. At every divergent scale and finite bound on bases, assume the sequence field, ordered independent
+      units, bounded sequence map, clearing of denominators, integer representatives and simultaneous root limits
+      specified by Frame, Reader and Lifts.
+    - FactorLemma. At 1/b, rational words over a fixed finite alphabet with at most Cn factors at scale n admit
+      uniformly bounded weights with denominators at most D^n and at most D starts per aligned n-window, counting
+      multiplicity.
+    - IndependentSeries. For multiplicatively independent nonzero rational arguments of modulus below one, linear-complexity
+      rational sequences over finite alphabets with transcendental series values give algebraically independent
+      values over ℚ.
+    - The complex image of π belongs to the curve-period field.
+    - The complex image of π is transcendental over ℚ.
+  - source: Theorem 3(i)
+    lean: CurveDigits.commonPrefixes
+    module: CurveDigitsSolution
+    status: conditional
+    hypotheses:
+    - IntegerST periods. Independent archimedean forms over the curve-period field and coordinate forms at each
+      selected prime give a finite rational hyperplane cover of small nonzero integer solutions.
+    - SequenceFields. At every divergent scale and finite bound on bases, assume the sequence field, ordered independent
+      units, bounded sequence map, clearing of denominators, integer representatives and simultaneous root limits
+      specified by Frame, Reader and Lifts.
+    - FactorLemma. At 1/b, rational words over a fixed finite alphabet with at most Cn factors at scale n admit
+      uniformly bounded weights with denominators at most D^n and at most D starts per aligned n-window, counting
+      multiplicity.
+  - source: Theorem 3(ii)
+    lean: CurveDigits.commonEdits
+    module: CurveDigitsSolution
+    status: conditional
+    hypotheses:
+    - IntegerST periods. Independent archimedean forms over the curve-period field and coordinate forms at each
+      selected prime give a finite rational hyperplane cover of small nonzero integer solutions.
+    - SequenceFields. At every divergent scale and finite bound on bases, assume the sequence field, ordered independent
+      units, bounded sequence map, clearing of denominators, integer representatives and simultaneous root limits
+      specified by Frame, Reader and Lifts.
+    - FactorLemma. At 1/b, rational words over a fixed finite alphabet with at most Cn factors at scale n admit
+      uniformly bounded weights with denominators at most D^n and at most D starts per aligned n-window, counting
+      multiplicity.
+  - source: Corollary 4, reading length
+    lean: CurveDigits.readLength
+    module: CurveDigitsSolution
+    status: conditional
+    hypotheses:
+    - IntegerST periods. Independent archimedean forms over the curve-period field and coordinate forms at each
+      selected prime give a finite rational hyperplane cover of small nonzero integer solutions.
+    - SequenceFields. At every divergent scale and finite bound on bases, assume the sequence field, ordered independent
+      units, bounded sequence map, clearing of denominators, integer representatives and simultaneous root limits
+      specified by Frame, Reader and Lifts.
+    - FactorLemma. At 1/b, rational words over a fixed finite alphabet with at most Cn factors at scale n admit
+      uniformly bounded weights with denominators at most D^n and at most D starts per aligned n-window, counting
+      multiplicity.
+  - source: Corollary 4, Hamming distance
+    lean: CurveDigits.editDistance
+    module: CurveDigitsSolution
+    status: conditional
+    hypotheses:
+    - IntegerST periods. Independent archimedean forms over the curve-period field and coordinate forms at each
+      selected prime give a finite rational hyperplane cover of small nonzero integer solutions.
+    - SequenceFields. At every divergent scale and finite bound on bases, assume the sequence field, ordered independent
+      units, bounded sequence map, clearing of denominators, integer representatives and simultaneous root limits
+      specified by Frame, Reader and Lifts.
+    - FactorLemma. At 1/b, rational words over a fixed finite alphabet with at most Cn factors at scale n admit
+      uniformly bounded weights with denominators at most D^n and at most D starts per aligned n-window, counting
+      multiplicity.
+  - source: Abstract and application of Corollary 4
+    lean: CurveDigits.sqrtPi
+    module: CurveDigitsSolution
+    status: conditional
+    hypotheses:
+    - IntegerST periods. Independent archimedean forms over the curve-period field and coordinate forms at each
+      selected prime give a finite rational hyperplane cover of small nonzero integer solutions.
+    - SequenceFields. At every divergent scale and finite bound on bases, assume the sequence field, ordered independent
+      units, bounded sequence map, clearing of denominators, integer representatives and simultaneous root limits
+      specified by Frame, Reader and Lifts.
+    - FactorLemma. At 1/b, rational words over a fixed finite alphabet with at most Cn factors at scale n admit
+      uniformly bounded weights with denominators at most D^n and at most D starts per aligned n-window, counting
+      multiplicity.
+    - The complex image of π belongs to the curve-period field.
+acknowledgements: Prepared with Codex using Lean and Mathlib. Geometry.lean and the Challenge adapt definitions
+  from OpenAI Family 382, Apache-2.0.
