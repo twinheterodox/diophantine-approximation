@@ -1,0 +1,9 @@
+Opening digits: 000000010000001000000100000010 | 1200 certified digits, 150 block counts
+Opening digits: 000100100100100100100100010010 | 1200 certified digits, 150 block counts
+Disjoint lists: 12 | aligned binary words: 8190
+Hamming ball bounds: 128 | half-list exclusions for C=2: 65
+Dyadic multiset patterns: 65536 | choices above the initial scale: 578
+Shift sets: 127 | triangular pivots: 2684 | product identities: 127
+Elimination identities: 160 | 8 precisions per relation
+Word reconstructions: 1924 | gaps: 82549 | finite long gaps: 1115 | maximum local occurrences per context: 21
+All finite checks passed.

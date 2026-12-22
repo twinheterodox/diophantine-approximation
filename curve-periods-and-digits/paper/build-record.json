@@ -1,0 +1,19 @@
+{
+  "edition_date_utc": "2026-12-22",
+  "entry_point": "paper/curve-periods-and-digits.tex",
+  "build": "python3 tools/build_paper.py",
+  "compiler": "pdfTeX 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian)",
+  "pages": 12,
+  "author": "twinheterodox",
+  "clean_builds_byte_identical": true,
+  "clean_archive_reproduced": true,
+  "archived_checks_replayed": true,
+  "programs": [
+    "check.py"
+  ],
+  "sha256": {
+    "paper/curve-periods-and-digits.tex": "fde34294261f2e96bda3898de059d55cbfaad92a416f642304d2338ecf03d94c",
+    "output/pdf/curve-periods-and-digits.pdf": "44d604ce5305e6773081f1e0d04cfbb29f564576fbf7436879eb35c453015378",
+    "output/pdf/curve-periods-and-digits-checks.zip": "9188fdf1ae75331dc10e2eb7545435abcbcc46fc5d43bed43a4a6fcf9051d6d8"
+  }
+}
