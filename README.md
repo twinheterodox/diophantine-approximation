@@ -4,7 +4,7 @@ Project-owned material is available under the [Apache License, Version 2.0](LICE
 
 ## Reciprocal series and digit expansions
 
-- [Curve periods and low-complexity digit expansions](curve-periods-and-digits/output/pdf/curve-periods-and-digits.pdf) · [Source and checks](curve-periods-and-digits/) · [Lean](https://github.com/twinheterodox/diophantine-approximation/blob/b483026a2efda8332c053d5797cc37fdaab926c7/curve-periods-and-digits/lean/README.md)
+- [Curve periods and low-complexity digit expansions](curve-periods-and-digits/output/pdf/curve-periods-and-digits.pdf) · [Source and checks](curve-periods-and-digits/) · [Lean](https://github.com/twinheterodox/diophantine-approximation/blob/25944ef4c0d395842d35b68da86f5e27894f5aa8/curve-periods-and-digits/lean/README.md)
 - [Growth criteria for reciprocal series with nonincreasing weights](weighted-reciprocal-growth/output/pdf/weighted-family-growth.pdf) · [Source and checks](weighted-reciprocal-growth/) · [Lean](https://github.com/twinheterodox/diophantine-approximation/blob/2025b84fd084e123d779982954d60cb69876fce0/weighted-reciprocal-growth/family/lean/README.md)
 - [A √3 growth criterion for weighted reciprocal series](weighted-reciprocal-growth/output/pdf/weighted-reciprocal-growth.pdf) · [Source and checks](weighted-reciprocal-growth/) · [Lean](https://github.com/twinheterodox/diophantine-approximation/blob/f56bb8fd3778c571d46fa60a40efb7134f4f97de/weighted-reciprocal-growth/lean/README.md)
 - [Linear independence of Möbius digit sums](mobius-sign-digits/output/pdf/mobius-sign-digits.pdf) · [Source and checks](mobius-sign-digits/README.md) · [Lean](https://github.com/twinheterodox/diophantine-approximation/blob/a1ffa0704a2f5971dd56e246d657dbdf6b4b5be6/mobius-sign-digits/lean/README.md)

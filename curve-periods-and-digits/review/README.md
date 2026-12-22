@@ -14,6 +14,6 @@ The [check program](../checks/check.py) tests finite examples and identities. Th
 
 ## Lean verification
 
-The [Lean guide](https://github.com/twinheterodox/diophantine-approximation/blob/b483026a2efda8332c053d5797cc37fdaab926c7/curve-periods-and-digits/lean/README.md) maps ten conditional statements to the manuscript. The two manuscript reviews preceded this work. The guide records the hypotheses for each theorem and the results outside scope. The correspondence between the statements and the paper is self-assessed.
+The [Lean guide](https://github.com/twinheterodox/diophantine-approximation/blob/25944ef4c0d395842d35b68da86f5e27894f5aa8/curve-periods-and-digits/lean/README.md) maps ten conditional statements to the manuscript. The two manuscript reviews preceded this work. The guide records the hypotheses for each theorem and the results outside scope. The correspondence between the statements and the paper is self-assessed.
 
 The strict Lean 4.36.0 build passed. Each target used only the axioms `propext`, `Classical.choice` and `Quot.sound`. Comparator checked the statements against the proofs. Lean, nanoda and con-ron accepted the proof exports on two machines with identical input manifests and export hashes. These checks establish the implications under the assumptions in the guide. The external results remain hypotheses.

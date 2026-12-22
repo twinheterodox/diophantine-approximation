@@ -32,7 +32,7 @@ Theorem 3 gives the precise common-length hypotheses for a finite family. The ap
 
 ## Lean
 
-The [Lean formalization](https://github.com/twinheterodox/diophantine-approximation/blob/b483026a2efda8332c053d5797cc37fdaab926c7/curve-periods-and-digits/lean/README.md) gives a **conditional reduction** of the main results. Its ten statements cover Theorems 1 and 3, the extension allowing $O(\log M)$ digit changes, the finite families in Corollary 2 and both bounds in Corollary 4. They include the binary and decimal independence result and the bound on how many decimal digits of $\sqrt{\pi}$ to read.
+The [Lean formalization](https://github.com/twinheterodox/diophantine-approximation/blob/25944ef4c0d395842d35b68da86f5e27894f5aa8/curve-periods-and-digits/lean/README.md) gives a **conditional reduction** of the main results. Its ten statements cover Theorems 1 and 3, the extension allowing $O(\log M)$ digit changes, the finite families in Corollary 2 and both bounds in Corollary 4. They include the binary and decimal independence result and the bound on how many decimal digits of $\sqrt{\pi}$ to read.
 
 All ten use the integer Subspace Theorem for curve periods, a sequence field with lifting and limit properties adapted from Chen’s construction, and Chen’s finite decomposition. Lean derives the limiting inequality from the integer theorem. The independence results also use Chen’s Theorem 3. The bound for $\sqrt{\pi}$ assumes $\pi\in F$. Adjoining $\pi$ to an independent family uses that membership and the transcendence of $\pi$.
 
