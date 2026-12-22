@@ -18,6 +18,9 @@ public import Mathlib.FieldTheory.AlgebraicClosure
 public import Mathlib.Analysis.Calculus.ContDiff.Defs
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 
+-- Use the same instance search depth as the Lake build when compiling this file directly.
+set_option maxSynthPendingDepth 3
+
 @[expose] public section
 noncomputable section
 namespace CurveDigits
