@@ -30,6 +30,14 @@ The field theorem still holds if the first $M$ digits of each generator can be c
 
 Theorem 3 gives the precise common-length hypotheses for a finite family. The appendix proves the finite decomposition needed in the field argument. See the [source guide](sources/README.md) for the external theorems and comparisons.
 
+## Lean
+
+The [Lean formalization](https://github.com/twinheterodox/diophantine-approximation/blob/b483026a2efda8332c053d5797cc37fdaab926c7/curve-periods-and-digits/lean/README.md) gives a **conditional reduction** of the main results. Its ten statements cover Theorems 1 and 3, the extension allowing $O(\log M)$ digit changes, the finite families in Corollary 2 and both bounds in Corollary 4. They include the binary and decimal independence result and the bound on how many decimal digits of $\sqrt{\pi}$ to read.
+
+All ten use the integer Subspace Theorem for curve periods, a sequence field with lifting and limit properties adapted from Chen’s construction, and Chen’s finite decomposition. Lean derives the limiting inequality from the integer theorem. The independence results also use Chen’s Theorem 3. The bound for $\sqrt{\pi}$ assumes $\pi\in F$. Adjoining $\pi$ to an independent family uses that membership and the transcendence of $\pi$.
+
+The opening floor sequences and Hecke–Mahler application, the infinite family of prime bases, the construction and sharp bound in Section 2.1, the sharper decomposition in Appendix A and the finite computations remain outside Lean.
+
 ## Reproduce the paper
 
 From this directory, with Python 3.10 or later, pdfLaTeX, New TX, microtype, hyperref and Poppler’s `pdfinfo` installed, run

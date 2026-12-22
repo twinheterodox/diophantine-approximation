@@ -790,14 +790,13 @@ unit equation theorem~\cite{ESS}. Appendix~\ref{app:cuts} proves the
 case of Chen's decomposition we use. Corollary~\ref{cor:bases} and
 the opening example also use Chen's independence theorem~\cite{Chen}.
 The Lean declaration cited in~\cite{OAI}
-covers the arithmetic input \eqref{eq:ST}. The arguments here have
-not been formalized.
+covers the arithmetic input \eqref{eq:ST}.
 
-On 22 December 2026 a separate AI reviewer checked the mathematics
-and exposition of the eleven-page draft and found no proof gap,
-assuming the cited theorems. That review preceded the extensions in
-Theorem~\ref{thm:finite}(i), Corollary~\ref{cor:errors},
-Section~\ref{sec:overwrite} and Appendix~\ref{app:cuts}.
+On 22 December 2026 a separate AI reviewer checked the initial draft
+and then the revision including Theorem~\ref{thm:finite}(i),
+Corollary~\ref{cor:errors}, Section~\ref{sec:overwrite} and
+Appendix~\ref{app:cuts}. Both reviews preceded the Lean proofs and
+found no gap assuming the cited theorems.
 
 Run \texttt{python3 checks/check.py} in the extracted verification
 archive. The program certifies the displayed digits using rational
@@ -809,6 +808,26 @@ minor in \eqref{eq:rows} and the product after pairing the omitted
 columns. It also tests the elimination identity at several precisions
 and reconstructs finite words by the rule in Appendix~\ref{app:cuts}.
 These are finite checks of the examples and identities.
+
+\section{Lean}
+
+The \href{https://github.com/twinheterodox/diophantine-approximation/blob/b483026a2efda8332c053d5797cc37fdaab926c7/curve-periods-and-digits/lean/README.md}{Lean formalization} gives a conditional reduction
+of Theorems~\ref{thm:main} and~\ref{thm:finite}, the extension to
+generators allowing \(O(\log M)\) changes and both bounds in
+Corollary~\ref{cor:errors}. It assumes the integer Subspace Theorem
+\eqref{eq:ST}, a sequence field with the lifting and limit properties
+adapted from Chen~\cite[\S4]{Chen} and Chen's finite decomposition
+\cite[Lemma~2.1]{Chen}. Lean uses the sequence field to group
+shifts and proves the limiting inequality by applying \eqref{eq:ST}
+to integer representatives.
+
+For finite families in Corollary~\ref{cor:bases}, including bases
+\(2\) and \(10\), Lean also assumes Chen's Theorem~3. The decimal
+bound for \(\sqrt{\pi}\) uses \(\pi\in\F\). Adjoining \(\pi\) in
+Corollary~\ref{cor:bases} uses both \(\pi\in\F\) and its transcendence.
+The ten checked statements exclude the opening examples, the infinite
+family of prime bases, Section~\ref{sec:overwrite} and the proof in
+Appendix~\ref{app:cuts}.
 
 \appendix
 \section{A direct proof of the finite decomposition}\label{app:cuts}
@@ -917,7 +936,6 @@ at most one. The short blocks have denominators dividing
 for some \(p\le2r\). Both denominators are at most \(b^n\), giving
 the claimed height bound.
 
-\clearpage
 \begin{thebibliography}{99}
 \setlength{\itemsep}{4pt}
 \bibitem{AB}
