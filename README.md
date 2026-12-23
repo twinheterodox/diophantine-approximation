@@ -4,6 +4,7 @@ Project-owned material is available under the [Apache License, Version 2.0](LICE
 
 ## Reciprocal series and digit expansions
 
+- [The block complexity of the digits of e](digit-blocks-of-e/output/pdf/digit-blocks-of-e.pdf) · [Source and checks](digit-blocks-of-e/)
 - [Curve periods and low-complexity digit expansions](curve-periods-and-digits/output/pdf/curve-periods-and-digits.pdf) · [Source and checks](curve-periods-and-digits/) · [Lean](https://github.com/twinheterodox/diophantine-approximation/blob/25944ef4c0d395842d35b68da86f5e27894f5aa8/curve-periods-and-digits/lean/README.md)
 - [Growth criteria for reciprocal series with nonincreasing weights](weighted-reciprocal-growth/output/pdf/weighted-family-growth.pdf) · [Source and checks](weighted-reciprocal-growth/) · [Lean](https://github.com/twinheterodox/diophantine-approximation/blob/2025b84fd084e123d779982954d60cb69876fce0/weighted-reciprocal-growth/family/lean/README.md)
 - [A √3 growth criterion for weighted reciprocal series](weighted-reciprocal-growth/output/pdf/weighted-reciprocal-growth.pdf) · [Source and checks](weighted-reciprocal-growth/) · [Lean](https://github.com/twinheterodox/diophantine-approximation/blob/f56bb8fd3778c571d46fa60a40efb7134f4f97de/weighted-reciprocal-growth/lean/README.md)

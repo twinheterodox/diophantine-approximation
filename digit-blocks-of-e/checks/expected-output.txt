@@ -1,0 +1,15 @@
+Final new four-digit block and last position 1769 102127
+K/C 32 denominator ratio <= 5434035607/8912896000 49 log(N)/C <= 95893
+K/C 11 denominator ratio <= 1280788694003/2097152000000 49 log(N)/C <= 92465352
+Mean precision >= 623249/1000000 mean exponent <= -64117/8000000 lifted <= -3467/525312
+General denominator ratio <= 6346381104063/10485760000000
+Polynomial extension and arithmetic margins passed
+Word, n, L and repeated-start tests 110822
+Reconstruction and shift tests 58860
+Equality examples 100
+Aligned source and target intervals 4965840
+Truncated quotient and precision tests 544
+Derivative tests with proper and full split spans 95 85
+Singular coefficient pairs with full polynomial rank 16
+Polynomial quotient tests 264 noninjective inclusions 288 positive final codimensions 176
+All finite checks passed.

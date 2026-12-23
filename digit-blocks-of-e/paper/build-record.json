@@ -1,0 +1,19 @@
+{
+  "edition_date_utc": "2026-12-23",
+  "entry_point": "paper/digit-blocks-of-e.tex",
+  "build": "python3 tools/build_paper.py",
+  "compiler": "pdfTeX 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian)",
+  "pages": 17,
+  "author": "twinheterodox",
+  "clean_builds_byte_identical": true,
+  "clean_archive_reproduced": true,
+  "archived_checks_replayed": true,
+  "programs": [
+    "check.py"
+  ],
+  "sha256": {
+    "paper/digit-blocks-of-e.tex": "3418407ceb62eb57498740c3f9baf6868e9d873bb2be68970524ddf497767d0d",
+    "output/pdf/digit-blocks-of-e.pdf": "9443e3b211f8671402b0e6b6e6e50955180c9e5bb3baa9d301f6c4b1d5a9b818",
+    "output/pdf/digit-blocks-of-e-checks.zip": "af85032ec43e59748f6832c6b9da049d2ac1b3cf4106d6f4d445da21745c12d5"
+  }
+}

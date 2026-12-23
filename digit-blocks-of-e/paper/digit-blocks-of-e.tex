@@ -1,0 +1,1419 @@
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,textwidth=6.34in,textheight=9.23in,top=.865in,footskip=28pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxtext,newtxmath}
+% Keep the enlarged parentheses legible when a formula is copied as text.
+\ifdefined\pdfglyphtounicode
+  \pdfglyphtounicode{parenleftbig}{0028}
+  \pdfglyphtounicode{parenrightbig}{0029}
+  \pdfglyphtounicode{parenleftBig}{0028}
+  \pdfglyphtounicode{parenrightBig}{0029}
+  \pdfglyphtounicode{parenleftbigg}{0028}
+  \pdfglyphtounicode{parenrightbigg}{0029}
+\fi
+\usepackage{microtype,xcolor}
+\definecolor{cross}{RGB}{21,83,167}
+\definecolor{source}{RGB}{0,108,78}
+\definecolor{web}{RGB}{116,46,149}
+\usepackage[colorlinks,linkcolor=cross,citecolor=source,urlcolor=web,
+ breaklinks=true,pdfauthor={twinheterodox},
+ pdftitle={The block complexity of the digits of e},
+ pdfsubject={Effective lower bounds at every length in every integer base}]{hyperref}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert_\infty}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\htlog}{\operatorname{ht}}
+\newcommand{\V}{\mathcal V}
+\newcommand{\A}{\mathcal A}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\dd}{\mathrm d}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+
+\begin{document}
+\begin{center}
+{\fontsize{18}{22}\selectfont\bfseries The block complexity of the digits of \(e\)\par}
+\vspace{9pt}
+{\large twinheterodox\par}
+{\small Prepared with Codex\par}
+\end{center}
+
+\begin{abstract}
+Let \(p_b(n,e)\) count the distinct blocks of \(n\) consecutive digits
+in the base-\(b\) expansion of \(e\). Barez's theorem gives \(p_b(n,e)/n\to\infty\)
+outside a set of lengths of logarithmic density zero.
+We remove the exceptional set and prove
+\(p_b(n,e)>n\log\log n/100\,000\) for every integer base \(b\ge2\)
+and every \(n\ge2\).
+For each positive integer \(C\), we show that the first \(11Cn\) digits
+already contain more than \(Cn\) distinct blocks of length \(n\) once
+\(n\) exceeds an explicit bound depending only on \(C\).
+We also prove an effective lower bound of order \(n\log\log n\)
+for every real transcendental number algebraic over \(\Q(e)\).
+\end{abstract}
+
+\section{How many blocks must occur?}\label{sec:intro}
+
+The first nine decimal digits after the point in \(e\) are
+\[
+                         7\,1828\,1828 .
+\]
+There are six places to read four digits. We see five different blocks,
+since \(1828\) occurs twice. Reading on, we first complete the set of
+all \(10\,000\) four-digit blocks at decimal place \(102\,127\).
+The last to appear is \(1769\) (see \hyperref[sec:verification]{Verification}).
+We expect every finite string to occur. How many different blocks
+can we guarantee as the length grows?
+
+For an integer \(b\ge2\) and a real number \(\xi\), write
+\(p_b(n,\xi)\) for the number of distinct length-\(n\) blocks in the
+base-\(b\) expansion of \(\xi-\floor{\xi}\). We allow overlaps and use
+the expansion ending in zeros when there is a choice. Write
+\(p_b(n,\xi;P)\) for the count using only blocks lying entirely in
+the first \(P\) digits. All logarithms are natural.
+
+The elementary Morse--Hedlund bound gives an irrational number
+at least \(n+1\) blocks of length \(n\).
+Indeed, start with one empty block. If the count ever fails to
+increase, every block of that length has a unique next digit.
+Following these successors on a finite set gives an eventually
+periodic expansion. For \(e\), Adamczewski \cite[Corollary~2]{Adam}
+proved that \(p_b(n,e)-n\) tends to infinity. He also asked whether
+a finite automaton could generate the decimal digits
+\cite[Remark~8]{Adam}.
+
+Barez \cite[Theorem~1]{Barez} states a stronger result that rules
+out such an automaton. For each fixed \(b\), the ratio
+\(p_b(n,e)/n\) tends to infinity off a set \(D\) with
+\(\sum_{n\le X,\,n\in D}1/n=o(\log X)\).
+This leaves room for infinitely many exceptional lengths.
+For example, the intervals between \(2^{2^j}\) and \(2^{2^j+1}\)
+together have logarithmic density zero. Could the ratio fall below
+a fixed bound at arbitrarily large, widely separated lengths?
+
+\begin{theorem}\label{thm:e}
+For all integers \(b,n\ge2\),
+\[
+                      p_b(n,e)>\frac{n\log\log n}{100\,000}.
+\]
+In particular, \(p_b(n,e)/n\to\infty\) with no exceptional lengths.
+\end{theorem}
+
+\begin{theorem}\label{thm:prefix}
+For every positive integer \(C\) and every integer \(b\ge2\),
+\begin{align}
+ \log\log n\ge 96\,000 C &\implies p_b(n,e;32Cn)>Cn,
+                                                        \label{eq:32}\\
+ \log\log n\ge 10^8 C &\implies p_b(n,e;11Cn)>Cn.
+                                                        \label{eq:11}
+\end{align}
+In \eqref{eq:32} we also allow real \(C\ge1\) with \(32C\) integral.
+\end{theorem}
+
+For example, when \(n\) is sufficiently large, more than \(100n\)
+different blocks of length \(n\) occur among the first \(1100n\)
+decimal digits. The two bounds record a tradeoff. A longer prefix
+allows a smaller threshold. Both thresholds are far beyond computation.
+The estimates leave a large gap from the expected \(b^n\) blocks.
+
+To deduce Theorem~\ref{thm:e}, put \(X=\log\log n\). For
+\(X<100\,000\) the elementary bound \(n+1\) suffices. Otherwise
+take \(C=\ceil{X/3125}/32\), rounding \(X/100\,000\) up to a
+multiple of \(1/32\). Then \(96\,000C\le0.96X+3000\le X\),
+so \eqref{eq:32} gives \(p_b(n,e)>Cn\ge nX/100\,000\).
+
+\subsection{Numbers algebraically related to \texorpdfstring{\(e\)}{e}}
+
+How much does the argument depend on knowing exactly which number
+the digits represent? For \(\sqrt e\), one can square a digit
+approximation to get an approximation to \(e\). A polynomial
+relation of higher degree may give several different possible
+values of \(e\). We will be able to use the relation without
+choosing between those values.
+
+\begin{theorem}\label{thm:general}
+Let \(\xi\) be real, transcendental over \(\Q\) and algebraic over
+\(\Q(e)\). Put \(\theta=\xi-\floor{\xi}\) and choose an irreducible
+\(P(Z,Y)\in\Q[Z,Y]\) with \(P(e,\theta)=0\). Write \(s=\deg_Y P\).
+There is an effectively computable \(A_P>0\) such that for all
+integers \(C\ge1\), \(b\ge2\),
+\[
+ \log\log n\ge A_P C\implies p_b(n,\xi;15sCn)>Cn .
+\]
+Consequently \(p_b(n,\xi)\gg_P n\log\log n\) for all sufficiently
+large \(n\), uniformly in \(b\).
+\end{theorem}
+
+This includes \(e+1/e\), \(\sqrt{e+\sqrt2}\), and \(e^\rho\) for
+each nonzero rational \(\rho\). Barez's Theorem~1 treats the last
+family outside an exceptional set. His Corollary~4 gives the same
+type of conclusion over a larger field generated by values of
+broad \(E\)-functions \cite{Barez}. Our quantitative argument here
+uses only the exponential.
+
+For real algebraic irrationals, Adamczewski and Bugeaud
+\cite[Theorem~1]{AB} proved divergence of the ratio at all lengths.
+Goel \cite[Theorem~1.2]{Goel} obtains the larger lower bound of
+order \(n(\log n)^{1/6}/(\log\log n)^{7/6}\) in that setting,
+using the effective approximation results specified there.
+Combining the qualitative result of Adamczewski and Bugeaud with
+Theorem~\ref{thm:general} gives the following consequence.
+
+\begin{corollary}\label{cor:indep}
+If \(\xi\) is irrational and
+\(\liminf_{n\to\infty}p_b(n,\xi)/n<\infty\) in some integer base,
+then \(\xi\) and \(e\) are algebraically independent over \(\Q\).
+\end{corollary}
+\begin{proof}
+The result of Adamczewski and Bugeaud makes \(\xi\) transcendental.
+Since \(e\) is transcendental, a nonzero polynomial relation would
+make \(\xi\) algebraic over \(\Q(e)\), contrary to
+Theorem~\ref{thm:general}.
+\end{proof}
+
+\subsection{Using just one block length}\label{sec:plan}
+
+Suppose that the first \(Kn\) digits contain at most \(Cn\)
+different blocks of length \(n\), with \(K\) large compared with \(C\).
+There must be many repeated blocks. One long repetition, however, can
+account for many of them. Shifting a pair of matching windows one
+place along such a repetition can give the same approximation
+equation multiplied by \(b\). Counting matches alone gives little
+control over the number of independent equations.
+
+Our starting point is to keep the positions covered by the
+\emph{first} occurrences of shorter blocks. In Section~\ref{sec:words}
+we show that a text of length at most \(2Cn\) suffices to supply
+every block of length \(\ceil{n/2}\) in the prefix. We can thus
+assemble the whole prefix by copying from a short text. Cutting the
+copies into pieces separates two costs, the digits needed to specify
+the different pieces and the powers of \(b\) needed to place them.
+
+For example, a piece with value \(y=(0.1828)_{10}\) contributes
+\(10^{-1}y+10^{-5}y\) at its two displayed positions. In general,
+write \(f\) for the sum of all the shifted pieces. We have
+\[
+                         |e-2-f|\le b^{-Kn}.
+\]
+Multiplying this approximation by products of the pieces and shifts
+gives many linear forms with coefficients in \(\Q(e)\). We face
+two difficulties.
+
+\begin{itemize}
+\item Different products can represent the same rational number,
+or agree to the precision of the whole prefix. We first identify
+small relations between products. After these identifications, we
+count independent equations by introducing a formal variable \(Z\)
+in place of \(e\). The coefficient of \(Z\) in \((Z-2-f)v\) is
+the very product \(v\) we started with.
+\item The full collection of products needs too large a common
+denominator. We keep the products with small shifts and ask how
+many equations on these products survive at each precision.
+The average precision exceeds the cost of clearing denominators.
+This forces an exact relation small enough that we should already
+have identified it.
+\end{itemize}
+
+Chen \cite[Lemma~2.1]{Chen}, building on the finite graph of
+Weaver \cite[\S3]{Weaver}, separates the values of pieces from
+their shifts. We used periodic continuations for this purpose in
+our earlier work on curve periods \cite[Appendix~A]{Curve}.
+Here we bound the number of positions covered by first occurrences.
+This lets us use ordinary finite strings throughout. The use of quotients to retain different orders
+of approximation follows Long \cite[\S\S11.2--11.3]{Long}.
+We work at a single finite length. The relations are selected by
+two bounds, one for the error and one for the size of their
+coefficients.
+
+The arithmetic input is a quantitative version of the exponential
+argument in Barez \cite[Lemmas~2 and~6]{Barez}. We state it in
+Section~\ref{sec:arithstatement} and prove it in
+Sections~\ref{sec:kernel}--\ref{sec:small}. The distinction between
+a fixed matrix and a matrix changing with the digits is important.
+The estimate must control the coefficients of the new relation
+even when the old relations are expensive to write down.
+
+\section{Copying a prefix from a short text}\label{sec:words}
+
+Let \(w\) be a finite word of length \(P_0\), with positions
+numbered from \(0\) to \(P_0-1\). Write \(q(n)\) for the number of
+distinct length-\(n\) blocks in \(w\). For each different block of
+length \(L\), mark the positions of its first occurrence. Let
+\(U_L\) be the union of the marked positions. A priori this could
+cost \(Lq(L)\) positions. The saving comes from the observation
+that any window containing the first occurrence of a shorter
+block must itself be a first occurrence.
+
+\begin{lemma}\label{lem:first}
+If some length-\(n\) block occurs at least twice and \(2L-1\le n\),
+where \(L\ge1\), then
+\[
+                         |U_L|\le q(n)+2(L-1).
+\]
+Both boundary losses can occur simultaneously.
+\end{lemma}
+
+\begin{proof}
+Choose a length-\(n\) window starting at \(s_0\) that has an
+earlier copy. No first length-\(L\) occurrence starts in
+\([s_0,s_0+n-L]\), since copying the whole window preserves the
+offset of the shorter block. This divides the first occurrences
+into two groups.
+
+For an occurrence starting at \(i<s_0\), send each of its positions
+\(z\) to \(z-L+1\), omitting the first \(L-1\) positions of \(w\).
+For an occurrence starting at \(i>s_0+n-L\), send \(z\) to
+\(z-(n-L)\), omitting the last \(L-1\) positions of \(w\).
+In both cases the image lies in
+\[
+                              [i+L-n,i],
+\]
+since \(2L-1\le n\). It is a valid length-\(n\) start whose
+window contains the whole first occurrence, hence is itself a
+first start.
+
+The left group covers positions at most \(s_0+L-2\), and the
+right group covers positions at least \(s_0+n-L+1\). These sets
+are disjoint. Within either group the translation depends only
+on \(z\), even when several marked blocks overlap. The two sets
+of images lie strictly to the left and strictly to the right of
+\(s_0\), respectively. This gives the required injection.
+
+For sharpness take \(w=0\,1^{5n}\,2\). There are three length-\(n\)
+blocks. The first occurrences at length \(L\) cover the first
+\(L+1\) and the last \(L\) positions, giving \(3+2(L-1)\).
+\end{proof}
+
+\subsection{Two kinds of reuse}
+
+Keep the letters in \(U_L\) in their original order, deleting the
+rest. Every length-\(L\) block still occurs contiguously in the
+resulting text, since all positions of its first copy were kept.
+It does no harm if the deletions also create new blocks.
+
+We will copy an interval from this text by cutting it at grid
+points a distance \(h\) apart. A piece of length \(h\) can then
+be specified by its grid cell. There is another saving if the
+step \(a\) used to describe shifts divides \(h\). For example,
+cut the source interval \([3,29)\) at multiples of \(8\) and copy
+it to position \(10\). Its pieces start at \(10,15,23,31\).
+Modulo \(4\), all but the first start have the same remainder.
+
+\begin{lemma}\label{lem:copy}
+Under the hypotheses of Lemma~\ref{lem:first}, take positive
+integers \(a\mid h\) and set \(J_0=\ceil{P_0/L}\). There is a
+partition of \(w\) into \(m\) nonempty pieces of length at most
+\(h\). If \(d\) is the number of different pieces and \(p\) the
+number of different remainders of their starting positions
+modulo \(a\), then
+\begin{equation}\label{eq:copy}
+ d\le\frac{q(n)+2(L-1)}h+2J_0,\qquad
+ m\le\frac{P_0}h+2J_0,\qquad p\le 2J_0 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Partition \(w\) into successive blocks of length \(L\) with a
+possible final shorter block. Copy each from the retained text.
+For the last short block use the appropriate suffix of a copy
+of the final length-\(L\) block. Cut each source interval at its
+interior multiples of \(h\). Full cells in the text have at most
+\(|U_L|/h\) possible positions, and full cells in the copies occur
+at most \(P_0/h\) times. There are at most two end fragments per
+block. This proves the first two bounds.
+
+If the source starts at \(i\) and the copy at \(z\), the first
+piece starts at \(z\). All others start at \(z-i+rh\) for integers
+\(r\). Their common remainder modulo \(a\) gives the last bound.
+\end{proof}
+
+\section{The arithmetic estimate we will need}\label{sec:arithstatement}
+
+For an integer polynomial matrix \(F\) let \(\htlog(F)\) be the
+logarithm of the largest absolute coefficient, with a minimum of
+zero. Use the same convention for integer vectors. We put
+\(\log 0=-\infty\) when estimating individual entries.
+
+Suppose that the rows of \(F(e)\) applied to an integer column
+give outputs of size at most \(\exp(\beta_i T)\). Some outputs
+may be large. A negative mean of the \(\beta_i\) says the product
+of the side lengths of the corresponding box is small. We want
+an exact integer relation whose size depends on the matrix,
+even when the integer column is far larger than the matrix.
+
+\begin{lemma}\label{lem:arith}
+Let \(F(Z)\) be an \(R\)-by-\(R\) matrix over \(\Z[Z]\) with
+nonzero determinant polynomial, entries of degree at most an integer \(D\ge1\), and
+\(\htlog(F)\le B_0\) with \(B_0\ge1\). Let the \(\beta_i\) be
+multiples of \(1/1024\) in \([-395/1024,629/1024]\) with mean
+at most \(-1/128\). Put \(U=513DR\). There is a nonzero
+\(c\in\Z^R\) with
+\[
+                             \htlog(c)\le U^{20}B_0
+\]
+such that \(c^{\mathsf T}z=0\) whenever
+\begin{equation}\label{eq:box}
+ T\ge B_0\exp(U^{16}),\quad z\in\Z^R,\quad
+ \norm{z}\le\exp(629T/1024),\quad
+ |(F(e)z)_i|\le\exp(\beta_iT)\quad(1\le i\le R).
+\end{equation}
+\end{lemma}
+
+The particular fractions allow for rounding. The important feature
+is the linear dependence on \(B_0\) in both bounds. If each new
+relation squared the previous logarithmic height, even a finite
+iteration could cost an extra exponential. Sections~\ref{sec:products}--\ref{sec:rows} deduce
+Theorem~\ref{thm:prefix} from the lemma, and
+Section~\ref{sec:general} treats the polynomial relation.
+
+\section{From digits to products}\label{sec:products}
+
+Suppose one of \eqref{eq:32} and \eqref{eq:11} fails. Let \(K\)
+be \(32C\) or \(11C\) accordingly, and take \(w\) to be the first
+\(Kn\) digits of \(e\). Since \(Kn-n+1>Cn\), some length-\(n\)
+block repeats. We apply Lemma~\ref{lem:copy} to this word.
+
+\subsection{The piece lengths and the shifts}
+
+We want small pieces so their values have small denominators.
+But making the pieces shorter increases the number of different
+pieces. We choose their maximum length \(h\) close to \(n/S\),
+with \(S\) fixed. The spacing \(a\) for shifts can be much smaller
+because the number of remainders in \eqref{eq:copy} is independent
+of \(a\). Set
+\begin{equation}\label{eq:grid}
+ M=3\cdot 2^{21}S,\qquad a=\ceil{n/M},\qquad h=(M/S)a,\qquad
+ W=KM,\qquad B=W/3.
+\end{equation}
+Here \(W\) shifts by \(a\) digits cover the whole prefix.
+We will clear denominators only on products using the first
+\(B\) powers of the shift. Taking more powers could give more
+independent products, at the cost of a larger denominator.
+The two choices are as follows. The last three columns give
+upper bounds, and \(d,m,p\) have the meanings of Lemma~\ref{lem:copy}.
+\[
+\begin{array}{c|cc|rrr}
+  K & L & S & d/C & m/C & p/C\\ \hline
+  32C & \ceil{n/2}   &136      &400       &4480         &128\\
+  11C & \ceil{n/250} &800\,000 &811\,900  &8\,805\,500  &5500
+\end{array}
+\]
+Indeed the assumed lower bounds on \(n\) give \(n\ge1000M\),
+so \(n/S\le h\le1.001n/S\). With \(L=\ceil{n/g}\) we have
+\(J_0\le gK\) and \(Cn+2(L-1)\le(1+2/g)Cn\), since \(C\ge1\).
+Thus \eqref{eq:copy} gives
+\[
+ d\le(1+2/g)SC+2gK,\qquad m\le KS+2gK,\qquad p\le 2gK.
+\]
+This gives the table and in particular \(m\le W\).
+
+Interpret a piece as a base-\(b\) fraction with that string of digits
+followed by zeros. Call the values of the \(d\) types \(y_1,\ldots,y_d\).
+For each remainder \(r\) that occurs put \(x_r=b^{-r}\).
+Write the start of piece \(i\) as \(a u_i+r_i\) with
+\(0\le r_i<a\), and its type as \(\rho(i)\). Set
+\begin{equation}\label{eq:eval}
+ t=b^{-a},\qquad
+ f=\sum_{i=1}^m t^{u_i}x_{r_i}y_{\rho(i)},\qquad T=Kn\log b .
+\end{equation}
+There is a letter \(x_0\) of value \(1\) if the remainder is zero.
+Each \(u_i<W\). The value of \(f\) is the prefix with a zero tail,
+so
+\begin{equation}\label{eq:tiny}
+                     |e-2-f|\le e^{-T},\qquad t^W\le e^{-T}.
+\end{equation}
+
+\subsection{How large a set of products can we afford?}
+
+From now on we use \(t,x_r,y_i\) as formal variables, writing
+\(\ev\) for evaluation at the values just specified. In particular,
+different words such as \(18\) and \(180\) have separate labels
+even if their fractions coincide. Consider the rational vector
+space \(\V\) with basis
+\begin{equation}\label{eq:mon}
+ t^u y^\alpha x^\gamma,\qquad
+ 0\le u<W,\quad |\alpha|\le j=3d,\quad |\gamma|\le k=1000p .
+\end{equation}
+Here \(y^\alpha=\prod_i y_i^{\alpha_i}\) and
+\(|\alpha|=\sum_i\alpha_i\), and likewise for \(x\).
+A product in this space is used only within the two total degree
+bounds. We discard terms divisible by \(t^W\). By
+\eqref{eq:tiny} this costs at most \(e^{-T}\) times the sum of
+their absolute coefficients on evaluation. In particular, for
+a monomial \(v\) with both total degrees below their bounds,
+\begin{equation}\label{eq:one}
+       |\ev((e-2-f)v\bmod t^W)|\le(m+1)e^{-T}.
+\end{equation}
+
+There is a reason to use different degree bounds for the two lists.
+The \(y_i\) cost up to \(h\) digits each. Taking \(j=3d\) will
+let us multiply by \(f\) while retaining at least three quarters
+of the dimension in those variables. The \(x_r\) cost at most
+\(a\) digits each, with \(a\) much smaller than \(h\). We can
+afford \(k=1000p\) to make the corresponding loss very small.
+
+The dimension \(N\) and a common denominator \(G\) for the
+monomials with \(u<B\) satisfy
+\begin{align}
+ N&=W\binom{j+d}{d}\binom{k+p}{p},
+       &\log N&\le\log W+2.27d+8p,                              \label{eq:size}\\
+ G&=b^{hj+a(k+B)},
+       &\frac{\log G}T&\le1.001\left(\frac{3d}{SK}+\frac13+
+                                            \frac{1000p}{KM}\right).
+                                                               \label{eq:den}
+\end{align}
+For \eqref{eq:size}, the term of degree \(d\) in
+\((1+x)^{4d}\) at \(x=1/3\) gives
+\(\binom{4d}d\le(256/27)^d<e^{2.27d}\).
+Also \(\binom{1001p}p\le(1001e)^p<e^{8p}\).
+The denominators of the \(y_i\) all divide \(b^h\) and those of the
+\(x_r\) all divide \(b^a\), which proves \eqref{eq:den}. This is
+why we used a common grid for the shifts. The degree cost of the
+\(x_r\) depends on \(p\), even though the error in \eqref{eq:one}
+still counts all \(m\) occurrences.
+
+Since \(W/C\) is fixed in each row and \(\log C\le C-1\),
+substitution gives the following upper bounds.
+\[
+\begin{array}{c|rrrr}
+ K & \log G/T & \log W/C & \log N/C &49\log N/C\\ \hline
+ 32C &0.610 &25 &1957       &95\,893\\
+ 11C &0.611 &35 &1\,887\,048&92\,465\,352
+\end{array}
+\]
+In particular the hypotheses of Theorem~\ref{thm:prefix} give
+\begin{equation}\label{eq:budget}
+              \log G<0.611T,\qquad T\ge n\ge \exp(N^{49}).
+\end{equation}
+The second inequality will pay for the coefficient sizes in the
+elimination. The first says that after clearing denominators we need
+an average accuracy better than \(0.611T\) on the logarithmic scale.
+We next prove that we can obtain more than \(0.623T\).
+
+\section{Which products can be distinguished?}\label{sec:relations}
+
+It would be convenient if all the evaluated products were linearly
+independent over \(\Q\). They are rational numbers, so even two
+nonzero values are dependent. We need only distinguish products
+up to relations of controlled size. We also want to ignore any
+combination already as small as the error in the prefix.
+
+\subsection{Leaving room for one more relation}
+
+For \(i=0,\ldots,N+1\), let \(H_i=N^{64i}\). Let \(I_i\) be the
+rational span in \(\V\) of all integer coefficient vectors \(v\)
+satisfying
+\[
+             \htlog(v)\le H_i,\qquad |\ev(v)|\le\exp(H_i-T).
+\]
+Multiples of a generator can of course violate both bounds.
+We will always use a basis chosen from the generators when size
+matters. Since \(N+1\) strict dimension increases are impossible,
+there is an \(i\le N\) with
+\begin{equation}\label{eq:plateau}
+                I_i=I_{i+1}=I,\qquad H=H_i .
+\end{equation}
+We work in \(\V/I\). Any new exact relation of logarithmic height
+at most \(N^{64}H\) already belongs to \(I\). This is the slack
+we need when we combine relations or apply Lemma~\ref{lem:arith}.
+
+Here is the elementary size estimate used throughout the proof.
+For a matrix with at most \(N\) rows, with entries in \(\Z[Z]\)
+of degree at most one and coefficient size at most \(e^H+N+3\),
+a basis of its kernel over \(\Q(Z)\) can be chosen with polynomial
+entries of degree at most \(N\) and logarithmic height at most
+\(N^2H\). Their values at \(e\) have logarithmic size at most
+\(2N^2H\). Indeed, choose pivot columns and rows giving a nonzero
+minor of maximal rank. For each free column solve on these rows
+and clear that one determinant. The sum of the absolute
+coefficients of each minor is at most
+\[
+                      N!\big(2(e^H+N+3)\big)^N .
+\]
+This proves the bounds since \(N\ge100\) and \(H\ge1\).
+The constant-matrix version also gives integral kernel bases
+over \(\Q\).
+
+First, \(1\notin I\). Otherwise the same pivot calculation expresses
+a nonzero integer multiple of \(1\) as an integral combination of
+our generators with multipliers of log size at most \(N^2H\).
+Evaluating gives an absolute value at most
+\(\exp(2N^2H-T)<1\) by \eqref{eq:budget} and \(H\le N^{64N}\).
+
+Second, the relations remain relations after every multiplication
+allowed by the caps. To see this for a smaller pair of degree bounds
+\(j'\le j,\ k'\le k\), let \(\V_{j',k'}\) be the corresponding
+subspace with all \(t\)-powers below \(W\). Solve for combinations
+of the chosen basis of \(I\) vanishing outside this rectangle of
+degrees. The constant-matrix estimate gives a basis of
+\(I\cap\V_{j',k'}\) with integral multipliers of log size at most
+\(N^2H\). Multiply each resulting vector by a letter allowed by
+the bounds of \(\V\). Its coefficients have logarithmic size at
+most \(3N^2H\), and its evaluation is bounded by
+\(\exp(3N^2H-T)\), including the discarded terms for multiplication
+by \(t\). Indeed the unmultiplied combination has at most \(N\)
+summands, and each of at most \(N\) discarded monomials has
+coefficient size at most \(\exp(2N^2H)\).
+Thus the products belong to \(I_{i+1}=I\), and linearity gives the
+assertion on the entire intersection. Taking the original pair
+\(j,k\) shows in particular that multiplication by \(t\) acts on
+all of \(\V/I\).
+
+\subsection{The cost of reserving one degree}\label{sec:ratio}
+
+For \(0\le s\le W\), let \(h_s\) be the dimension spanned in
+\(\V/I\) by the monomials of \(t\)-degree below \(s\).
+Let \(h'_s\) be the corresponding dimension after reducing both
+total degree caps by one. These are the products by which we
+may multiply \(f\). We claim
+\begin{equation}\label{eq:ratio}
+        h'_s\ge \frac{j}{j+d}\frac{k}{k+p}\,h_s
+              =\frac34\frac{1000}{1001}h_s\ge (1-0.251)h_s .
+\end{equation}
+
+To lower just the \(y\)-cap, list the monomials in increasing
+total \(y\)-degree, then lexicographically in their \(y\)-exponents,
+then in a fixed order of the other labels. Keep a monomial if its
+image is independent of earlier images. Every immediate \(y\)-divisor
+of a kept monomial is kept. Otherwise an earlier dependence would
+persist after multiplication by the removed letter, by the closure
+just proved. The order is preserved under this multiplication,
+and all terms stay within the caps.
+
+Let \(a_l\) count the kept labels of \(y\)-degree \(l\). Each such
+label sends weight \(\alpha_i\) to its predecessor obtained by
+removing \(y_i\) when \(\alpha_i>0\). A predecessor of degree
+\(l-1\) receives at most \(l-1+d\), since the weights of its
+possible successors are \(\alpha_i+1\) in terms of its own
+exponents. Consequently
+\[
+            l a_l\le(l-1+d)a_{l-1},\qquad
+            j a_j\le d\sum_{l<j}a_l ,
+\]
+where the second inequality follows by summing the first.
+This gives the factor \(j/(j+d)\). Repeat with the \(x\)-letters
+inside the reduced \(y\)-cap to get the second factor.
+
+\subsection{How quickly the shift dimension grows}
+
+Let \(\A\) be the span of the monomial images with \(t\)-degree
+below \(B=W/3\). Write \(R=h_B=\dim\A\), which is positive since
+\(1\notin I\). The successive increments of \(h_s\) are
+nonincreasing. Indeed multiplication by \(t\) takes the space of
+new classes at degree \(s-1\) onto the space of new classes at
+degree \(s\), in each case modulo the lower degrees.
+Interpolate \(h_s\) linearly. Concavity and \(h_0=0\) imply
+\begin{equation}\label{eq:concave}
+ \frac1W\sum_{s=1}^W h_s
+       \le h_{(W+1)/2}\le\frac{W+1}{2B}R\le1.501R .
+\end{equation}
+The final inequality uses \(W\ge10\,000\).
+It is the average here that makes a short prefix possible.
+At the highest precision alone we would have only \(h_W\le3R\).
+
+\section{Independent equations at several precisions}\label{sec:rows}
+
+Choose monomials \(v_1,\ldots,v_R\) of \(t\)-degree below \(B\)
+whose images form a basis of \(\A\). Use these actual monomials
+whenever we evaluate, and put
+\(v=(\ev(v_1),\ldots,\ev(v_R))^{\mathsf T}\).
+At level \(s\) we allow errors of order \(\exp(-sT/W)\), apart
+from coefficient costs. In particular we can ignore every monomial
+whose \(t\)-degree is at least \(s\).
+
+\subsection{Equations available at one level}
+
+Work over \(\Q(Z)\), with \(Z\) an indeterminate. Call a row
+\(F=(F_1,\ldots,F_R)\) available at level \(s\) if
+\begin{equation}\label{eq:rows}
+ \sum_{\ell=1}^R F_\ell(Z)v_\ell
+     =(Z-2-f)P_1(Z)+Q_s(Z)+\sum_\lambda c_\lambda(Z) I_\lambda
+                                                \pmod {t^W}.
+\end{equation}
+Here \(I_\lambda\) are the chosen generators forming a basis of
+\(I\), \(P_1\) uses monomials with the two reduced caps,
+and \(Q_s\) uses monomials in \(\V\) of \(t\)-degree at least
+\(s\). The coefficients in this identity are rational functions
+of \(Z\). We will clear their denominators before evaluation.
+
+The dimension \(h_s\) counts independent products of \(t\)-degree
+below \(s\) in \(\V/I\). Discarding the higher degrees can lower
+this count even among the products we keep.
+For example, if \(a\) is even and the remainder \(a/2\) occurs,
+then \(x_{a/2}^2=t\) on evaluation. This relation belongs to \(I\).
+At level one we therefore lose \(x_{a/2}^2\), even though its
+\(t\)-degree is zero. Indeed \(t\) itself is nonzero in \(\V/I\)
+by the minor estimate for \(1\), since \(a\log b\le1.001T/W\).
+
+We claim that the available rows have codimension at most
+\(h_s-h'_s\) in \(\Q(Z)^R\). Quotient \(\V/I\) by the span of
+the monomial images of \(t\)-degree at least \(s\).
+The products of lower \(t\)-degree now span the whole quotient.
+Those with both caps lowered span a subspace of codimension at most
+\(h_s-h'_s\), since projecting both spaces by the same map can
+only decrease their relative codimension.
+
+Choose monomials \(w_i\) representing a basis of that subspace.
+In the further quotient, extended to \(\Q(Z)\), the columns
+\[
+                             (Z-2-f)w_i
+\]
+are independent. In rational coordinates the coefficient of
+\(Z\) in each column is the image of \(w_i\). Choose a square
+minor of these leading columns with nonzero determinant. The same
+minor of the displayed columns has this determinant as its leading
+coefficient. We multiply the chosen representatives only, so no
+multiplication on the further quotient is needed.
+
+The span of the resulting columns therefore has codimension at
+most \(h_s-h'_s\). Its preimage under the map sending a row \(F\)
+to the image of \(\sum F_\ell v_\ell\) has at most this codimension
+and satisfies \eqref{eq:rows}. In particular all rows in the kernel
+of that map count. This proves the claim.
+
+\subsection{Choosing the rows without accumulating denominators}
+
+The available spaces grow as \(s\) decreases. Start at \(W\)
+and descend to zero, extending the rows already kept to a basis
+at each level. At zero all rows are available. We obtain \(R\)
+independent rows with levels \(s_1,\ldots,s_R\).
+The number selected at levels \emph{at least} \(s\) equals the
+dimension available at \(s\). Summing these counts and using
+\eqref{eq:ratio} and \eqref{eq:concave} gives
+\begin{equation}\label{eq:mean}
+ \frac1{WR}\sum_{\ell=1}^R s_\ell
+ \ge 1-\frac{0.251}{WR}\sum_{s=1}^W h_s
+ \ge 1-0.251\cdot1.501=0.623249 .
+\end{equation}
+Keeping only the rows at \(W\) would give a lower bound of
+\(1-3\cdot0.251=0.247\) by this argument, far below the cost
+in \eqref{eq:budget}.
+
+At each level solve \eqref{eq:rows} afresh by the minor construction
+of Section~\ref{sec:relations}. The projected solutions span the
+available space, so we can extend the previous list by selecting
+among them. No new linear combinations of the previously selected
+rows are needed. There are \(N\) scalar equations. The columns
+are signed coordinate vectors, generators \(I_\lambda\), or
+monomial multiples of \(Z-2-f\). Their coefficient sizes are
+bounded by \(e^H+N+3\) since \(m\le N\).
+
+Thus the square matrix \(F(Z)\) of selected rows is integral
+polynomial with nonzero determinant and
+\begin{equation}\label{eq:matrix}
+  \deg F\le N,\qquad \htlog(F)\le N^2H,\qquad
+  |(F(e)v)_\ell|\le\exp(3N^2H-s_\ell T/W).
+\end{equation}
+For the last bound, the coefficients on the right of
+\eqref{eq:rows} have absolute value at most \(\exp(2N^2H)\)
+at \(Z=e\). Each of the three sums uses at most \(N\) terms.
+For \(P_1\) use \eqref{eq:one}. For \(Q_s\) use
+\(t^s\le\exp(-sT/W)\), and for \(I_\lambda\) use
+\(|\ev(I_\lambda)|\le\exp(H-T)\).
+
+\subsection{The contradiction}
+
+Set \(z=Gv\). It is an integer column with
+\(\norm z\le G<\exp(0.611T)\). Round the accuracy down in
+multiples of \(1/1024\) and set
+\[
+                    \beta_\ell=
+       \frac{629-\floor{1024s_\ell/W}}{1024}.
+\]
+By \eqref{eq:mean} the mean of these exponents is at most
+\(630/1024-0.623249=-64117/8000000<-1/128\).
+Since \(629/1024-0.611>0.003\), the bound
+\(T\ge1000N^2H\) suffices for \eqref{eq:matrix} to give
+\(|(F(e)z)_\ell|\le\exp(\beta_\ell T)\).
+
+Apply Lemma~\ref{lem:arith} with \(D=N,\ B_0=N^2H\).
+We have \(U=513NR\le N^3\), and all the size requirements follow
+from
+\[
+ T\ge\exp(N^{49})\ge N^{64N+2}\exp(N^{48})
+                      \ge B_0\exp(U^{16}).
+\]
+The middle inequality follows on taking logarithms, since \(N\)
+is greater than \(10\,000\). The lemma supplies \(c\ne0\) with
+\(c^{\mathsf T}z=0\) and
+\(\htlog(c)\le U^{20}B_0\le N^{62}H\).
+After division by \(G\), the vector \(\sum c_\ell v_\ell\)
+evaluates to zero. Its logarithmic height is at most \(H_{i+1}\).
+It therefore belongs to \(I_{i+1}=I\), contradicting independence
+of the images of the \(v_\ell\). This proves
+Theorem~\ref{thm:prefix} subject to Lemma~\ref{lem:arith}.
+
+\section{Polynomial relations with \texorpdfstring{\(e\)}{e}}\label{sec:general}
+
+We prove Theorem~\ref{thm:general}. Keep its notation and clear the
+denominators of \(P\). Both variables occur in \(P\), since
+\(\theta\) and \(e\) are transcendental. The approximation to the
+prefix now gives \(|\theta-\ev(f)|\le e^{-T}\), hence
+\[
+                     |P(e,\ev(f))|\le c_P e^{-T}
+\]
+by bounding the derivative in \(Y\) on \([0,1]\).
+
+The issue is independence. For instance, if
+\(\theta=1/(1+\sqrt e)\) we have
+\(P(Z,Y)=ZY^2-(1-Y)^2\). The coefficient of \(Z\) after substitution
+is \(f^2\). Multiplication by this element might have a kernel.
+Factoring in \(Y\) instead gives linear factors involving
+\(1/(1\pm\sqrt Z)\), each transcendental over \(\Q\).
+We will estimate how much of the target space each factor
+misses. These losses add when we compose the maps, and their
+sum can be bounded at every precision.
+
+\subsection{Allowing room for the polynomial}
+
+Fix an integer \(C\ge1\) and suppose there are at most \(Cn\)
+different length-\(n\) blocks in the first \(Kn\) digits of \(\xi\).
+Use \eqref{eq:grid} and \eqref{eq:eval}, this time with
+\[
+ K=15sC,\quad S=800\,000s,\quad L=\ceil{n/250},\quad
+                     j=4sd,\quad k=1000sp .
+\]
+We need \(s\) spare degrees in each list to multiply by \(f^s\).
+Scaling the caps by \(s\) keeps the resulting loss of dimension small.
+For \(n\ge1000M\), the count in Section~\ref{sec:products}
+gives
+\[
+ d\le 1.008SC+500K=813\,900sC,\qquad
+ p\le500K,\qquad m\le KS+500K\le W .
+\]
+Thus the dimension formula in \eqref{eq:size} gives
+\(N\le\exp(O_P(C))\), using \(\binom{u}{v}\le2^u\).
+The denominator \(G=b^{hj+a(k+B)}\) satisfies
+\[
+ \frac{\log G}{T}
+ \le 1.001\left(\frac{4sd}{SK}+\frac13+\frac{1000sp}{KM}\right)
+ <0.606 .
+\]
+Here \(4sd/(SK)\le 4\cdot813\,900/(15\cdot800\,000)\)
+and \(1000sp/(KM)\le500\,000s/M\).
+
+Use Section~\ref{sec:relations} with \(H_i=N^{ci}\) for an
+effective integer \(c\ge64\) depending only on \(P\), chosen below.
+For \(0\le i\le s\) let \(D_i\) be the span in \(\V/I\) of the
+monomials with caps \(j-s+i,k-s+i\) and all shifts below \(W\).
+Fix a precision level \(\ell\), and write \(r_i\) for the dimension
+of the span in \(D_i\) using only shifts below \(\ell\). Thus
+\(r_s=h_\ell\). Applying the count in Section~\ref{sec:ratio}
+one degree at a time gives
+\[
+ r_0\ge r_s\prod_{a'=0}^{s-1}
+        \frac{j-a'}{j-a'+d}\frac{k-a'}{k-a'+p}
+       \ge \frac34\frac{999}{1000}\,r_s .
+\]
+Indeed, cancelling factorials gives the first product as
+\[
+ \prod_{a'=0}^{s-1}\frac{j-a'}{j-a'+d}
+ =\prod_{u=1}^d\left(1-\frac{s}{j+u}\right)
+ \ge1-\frac{sd}{j+1}\ge\frac34 .
+\]
+The other product is at least \(1-sp/(k+1)\ge999/1000\).
+
+\subsection{Factoring only for the rank calculation}
+
+At level \(\ell\) we may discard every monomial of shift degree
+at least \(\ell\). At each stage of the multiplication we discard
+only those monomials allowed by the current caps. The resulting
+spaces are
+\[
+                         E_i=D_i/t^\ell D_i .
+\]
+Indeed \(D_i\) is stable under \(t\), and its high shifts span
+exactly \(t^\ell D_i\). Inclusion and multiplication by \(f\)
+from \(D_{i-1}\) to \(D_i\) commute with \(t\) by the closure in
+Section~\ref{sec:relations}. They therefore induce rational maps
+\[
+                   J_i,A_i:E_{i-1}\longrightarrow E_i .
+\]
+The larger caps may give a new high-shift representation of
+an old class, so \(J_i\) can have a kernel. For example, work modulo
+\(t^2\) with \(\ell=1\) and look at the inclusion
+\[
+              \Span\{1,t,tu\}\ \subset\ \Span\{1,t,u,tu\}.
+\]
+In the smaller space \(tu\) survives on taking the quotient by
+\(t\) times that space. In the larger one it disappears because
+\(u\) is now available. The new class of \(u\) is missing from
+the image. In general we need to bound only this last loss.
+We have
+\[
+              \dim E_i-\operatorname{rank}J_i\le r_i-r_{i-1}.
+\]
+In fact the low-shift span in \(D_i\) maps onto \(E_i\), and its
+subspace with the preceding caps maps onto the image of \(J_i\).
+
+Now factor \(P(Z,Y)=c_0(Z)\prod_{i=1}^s(Y-\lambda_i)\) over
+an algebraic closure of \(\Q(Z)\). Each \(\lambda_i\) is
+transcendental over \(\Q\). Otherwise, expanding \(P\) in powers
+of \(Z\) would show that the rational minimal polynomial of
+\(\lambda_i\) divides every coefficient in \(\Q[Y]\), contradicting
+irreducibility and positive \(Z\)-degree. Hence
+\[
+        \operatorname{rank}(A_i-\lambda_i J_i)
+                           \ge\operatorname{rank}J_i .
+\]
+Indeed a nonzero minor of \(J_i\) of maximal size gives a minor
+of \(A_i-XJ_i\) with nonzero leading coefficient. This polynomial
+with rational coefficients cannot vanish at \(\lambda_i\).
+
+The codimension of the final image is at most the sum of the
+codimensions lost at each step.
+Indeed, for \(U\xrightarrow{A} V\xrightarrow{B} W'\), the map
+\(B\) takes \(V/AU\) onto \(BV/BAU\). Thus the loss inside \(BV\)
+is at most the loss inside \(V\).
+
+Composing the factors and scaling by \(c_0(Z)\) gives
+multiplication by \(P(Z,f)\) from \(E_0\) to \(E_s\). Its image
+has codimension at most
+\[
+            \sum_{i=1}^s(r_i-r_{i-1})
+                    =r_s-r_0\le0.251h_\ell .
+\]
+This rank bound holds over \(\Q(Z)\) since extending the field
+preserves rank. Taking the preimage under the map from rows to
+\(E_s\) gives the same bound on the codimension of available rows
+in \eqref{eq:rows}, with \(P(Z,f)\) in place of \(Z-2-f\) and the
+multiplier caps lowered by \(s\). Thus the mean precision bound
+\eqref{eq:mean} holds unchanged.
+
+\subsection{Effectivity}
+
+Use \(P\) itself in the linear systems. The roots \(\lambda_i\)
+never enter a height estimate. Put \(d_0=\deg_Z P\) and let
+\(\|P\|_1\) be its coefficient sum in absolute value.
+A column from \(P(Z,f)\) has degree at most \(d_0\) and
+coefficient sum at most \(\|P\|_1(1+m)^s\). The discarded terms
+on evaluation at \(e\) cost at most
+\(e^{d_0}\|P\|_1(1+m)^s e^{-T}\) per column. Thus the same
+determinant calculation gives
+\[
+ \deg F\le d_0N,\qquad
+ \htlog(F)\le c_1(P) N^2 H,\qquad
+ \log|(F(e)v)_\ell|\le c_1(P)N^2H-s_\ell T/W .
+\]
+Here and below constants depending on \(P\) can be computed
+using the displayed bounds, \(m\le N\) and \(N!\le N^N\).
+In particular none depends on the exponent \(c\) used to
+define \(H_i\).
+
+Lemma~\ref{lem:arith} now needs
+\(T\ge H\exp(c_2(P) N^{32})\) as a sufficient condition, since
+\(U\le513d_0N^2\). The resulting exact relation has logarithmic
+height at most \(c_3(P)N^{42}H\). Choose \(c\ge64\) with
+\(100^{c-42}\ge c_3(P)\). As \(H\le N^{cN}\), a sufficiently
+large effective \(A_P\) makes \(n\ge\exp(\exp(A_PC))\) sufficient
+for all these bounds. The same contradiction proves
+Theorem~\ref{thm:general}.
+
+\section{Finding a fixed subspace by Pad\'e approximation}\label{sec:kernel}
+
+We now prove Lemma~\ref{lem:arith}. The data are a polynomial
+matrix \(F\), a column of integers \(z\), and the bounds
+\eqref{eq:box} at the point \(e\). In these two sections \(M\)
+will denote the order used for approximation, independently of
+the earlier choice of grid.
+
+We follow the polynomial lift of Barez \cite[Lemma~6]{Barez}
+and his weighted exponential Pad\'e construction
+\cite[Lemma~2]{Barez}. For a fixed matrix, one can choose a
+favorable subspace and work in a basis of it. Here even the cost
+of writing down such a basis needs a bound. We use the full space
+of solutions of a system of vanishing conditions at two different
+orders. A small order gives a vector of controlled height. A much
+larger order supplies enough small linear forms to prove that this
+particular vector gives an exact relation.
+
+\subsection{Replacing polynomial entries by exponential scalings}
+
+Let \(J=512D\). Repeat the integer column \(z\) in \(J+D\)
+blocks to make a column \(z_*\) of length \(U=513DR\).
+Let \(\Lambda\) have diagonal entries \(-j\) in block \(j\),
+\(0\le j<J+D\). Thus the \(j\)-th block \(Y_j\) of
+\(\exp(-\Lambda)z_*\) is \(e^j z\).
+Writing \(F(Z)=\sum_{d=0}^D F_d Z^d\), use the \(JR\) rows
+corresponding to the outputs
+\[
+             \sum_{d=0}^D F_dY_{j+d}=e^j F(e)z,
+                        \qquad 0\le j<J .
+\]
+Before scaling, the coefficient rows on the blocks are independent.
+A dependence would be a polynomial row \(r(Z)\) of degree less
+than \(J\) with \(r(Z)F(Z)=0\). Complete them with coordinate
+rows to an invertible integral matrix \(C_0\) of order \(U\).
+Put \(A=C_0\exp(-\Lambda)\).
+
+Use \(\beta_i\) also for the lifted list of exponents. Each original
+exponent occurs \(J\) times and the \(DR\) new exponents are
+\(629/1024\). By \eqref{eq:box},
+\begin{equation}\label{eq:lift}
+ |(Az_*)_i|\le\exp(\beta_iT+U),\qquad
+ \frac1U\sum_i\beta_i\le\frac{-4+629/1024}{513}<-1/160 .
+\end{equation}
+The extra copies make the loss from completing the matrix small.
+
+To find integer columns orthogonal to \(z_*\), pass to the inverse
+transpose. Define
+\[
+ G_0=(\det C_0)C_0^{-\mathsf T},\qquad
+ \Psi(w)=G_0\exp(w\Lambda).
+\]
+The matrix \(G_0\) is integral and
+\(\htlog(G_0)\le U(B_0+\log U)\le U^2B_0\).
+For \(y\in\Z^U\),
+\begin{equation}\label{eq:pair}
+           z_*^{\mathsf T}y
+           =\frac{(Az_*)^{\mathsf T}\Psi(1)y}{\det C_0}.
+\end{equation}
+If the components of \(\Psi(1)y\) are bounded by
+\(\exp((-\beta_i-1/1024)T)\), this integer has modulus less than
+one. We will find enough such \(y\) to span a fixed rational
+subspace containing a nonzero vector supported on a single block.
+It is this last property that gives a genuine relation on \(z\).
+For example, a vector merely subtracting one copy of \(z\) from
+another would give no information.
+
+\subsection{Which subspace should the small vectors span?}
+
+Call a rational subspace \(S\) of \(\Q^U\) \emph{split} if it is
+the direct sum of its parts in the individual blocks. Such spaces
+are preserved by the exponential scaling after extension of scalars.
+Give row \(i\) weight
+\[
+                  \alpha_i=1+\beta_i+\frac1{512}+\frac1{2048U}.
+\]
+These numbers lie between \(1/2\) and \(2\) and have sum less than
+\(U\) by \eqref{eq:lift}. We shall ask the \(i\)-th component of
+\(\Psi(w)P(w)\) to vanish to order \(\floor{\alpha_i M}\) at
+zero, for a column \(P\) of polynomials of degree below \(M\).
+The baseline \(1\) will pay for clearing factorial denominators,
+and the \(1/512\) leaves a margin for differentiation.
+
+Consider polynomial columns with coefficients in \(S\).
+Let \(\omega(S)\) be the largest total weight of a basis chosen
+from the rows of \(G_0\) restricted to \(S\). Put
+\[
+                 d(S)=\dim S-\omega(S),\qquad
+                 \Delta=\max_{S\ {\rm split}} d(S).
+\]
+The quantity \(M d(S)\) estimates the number of free coefficients
+left after imposing the vanishing conditions. This use of an
+extremal subspace is related to the maximal slope construction of
+Chudnovsky, Fischler and Rivoal \cite[\S3.2, Lemma~3.6]{CFR}.
+We maximize a difference so that the dimension of the whole
+solution space can be used.
+
+The maximum is positive by taking the full space. All deficits
+are multiples of \(1/(2048U)\) in a bounded interval. We claim
+that there is a unique maximizing split space \(S_*\).
+Indeed, order the rows by decreasing weight and keep each row
+that increases the rank. This attains every initial rank and
+therefore maximizes the weight. Writing \(r_j(S)\) for the rank
+on \(S\) of the first \(j\) rows in this order, we get
+\[
+         \omega(S)=\sum_{j=1}^U(\alpha_j-\alpha_{j+1})r_j(S),
+                       \qquad \alpha_{U+1}=0 ,
+\]
+where the weights have been reordered as well.
+For a linear map the image of an intersection lies in the
+intersection of the images. The dimension formula thus gives
+\(r_j(S+S')+r_j(S\cap S')\le r_j(S)+r_j(S')\).
+It follows that sums and intersections of maximizers are maximizers.
+Finally, equal deficits imply equal dimensions. Removing the common
+perturbation \(1/(2048U)\) makes the deficits multiples of
+\(1/1024\) and changes their difference by at most \(1/2048\).
+Hence both the unperturbed difference and the dimension difference
+vanish. Applying this to the sum of two maximizers proves uniqueness.
+
+\subsection{A determinant that counts polynomial solutions}\label{sec:det}
+
+Let \(\mathcal P_M\) consist of all \(P\in\Q[w]^U\) of degree
+less than \(M\) satisfying
+\begin{equation}\label{eq:order}
+              \ord_0(\Psi P)_i\ge\floor{\alpha_iM}
+                         \quad(1\le i\le U).
+\end{equation}
+Then \(\dim_\Q\mathcal P_M\ge M\Delta\). In fact restrict the
+coefficients to \(S_*\) and impose only the greedy basis rows.
+An omitted row is a constant linear combination of earlier
+retained rows on \(S_*\), and the same combination holds after
+scaling since \(S_*\) is split. The retained rows therefore impose
+all the conditions with at most \(M\omega(S_*)\) equations.
+
+We need a converse for spaces of solutions. The derivative
+argument below is a constant diagonal instance of the method of
+multiplicity estimates for differential systems, as in
+Fischler \cite[\S3]{Fischler}. The extra saving in the degree of
+the determinant records how many solutions we started with.
+With nearly \(M\Delta\) independent solutions, we recover the
+same split space as for the full system and span it at \(w=1\)
+using few derivatives. Each derivative costs some of the
+vanishing at zero.
+
+\begin{lemma}\label{lem:dimension}
+Let \(V\subseteq\mathcal P_M\) be a nonzero rational space of
+dimension \(v\). Let \(S\) be the span of the separate block
+projections of all coefficient columns of its elements. Then
+\[
+                         v\le Md(S)+2U^2 .
+\]
+With \(\nabla=\dd/\dd w+\Lambda\), the columns
+\[
+      (\nabla^jP)(1),\qquad P\in V,\qquad
+                  0\le j\le U+Md(S)-v+2U^2
+\]
+span \(S\) over \(\Q\). In the spanning assertion it suffices to
+use any rational generating set of \(V\).
+\end{lemma}
+
+\begin{proof}
+Write \(r=\dim S\). We first show that the columns from
+\(\nabla^j V\), \(0\le j<r\), span \(S\) over \(\Q(w)\).
+Consider the accumulating spans as \(j\) increases. If an
+increment vanishes, the product rule makes the span stable
+under \(\nabla\), even for rational function coefficients.
+It then contains all higher iterates of the original columns.
+On polynomial columns of degree below \(M\), the block with
+diagonal value \(-l\) is killed by \((\nabla+l)^M\).
+By the Chinese remainder theorem for these pairwise coprime
+polynomials, the block projections are polynomials in
+\(\nabla\) on that finite-dimensional space. After projection
+we can differentiate within a block by applying \(\nabla+l\).
+Recover the top coefficient by differentiation, subtract its
+monomial and continue downwards. Thus the stable span contains
+every projected coefficient. Since the first span has dimension
+at least one, \(r\) stages suffice.
+
+We next choose some of the columns before completing a basis
+with derivatives. The purpose of this choice is to save at least
+\(v\) degrees in the determinant. For \(0\le i<M\), let \(E_i\)
+be the image of the coefficient of \(w^i\) on the polynomials
+of \(V\) of degree at most \(i\). By successive differences of
+dimensions, \(\sum_i\dim E_i=v\). Scan \(i\) in increasing order.
+Whenever a vector from \(E_i\) enlarges the cumulative span,
+keep it and lift it to a polynomial in \(V\) of degree \(i\).
+The kept leading vectors are independent, so the columns are
+independent over \(\Q(w)\), by clearing denominators and comparing
+highest terms. Their total saving satisfies
+\[
+    \sum_{\text{kept }P}(M-\deg P)
+      =\sum_{i=0}^{M-1}\dim(E_0+\cdots+E_i)\ \ge v .
+\]
+Indeed a leading vector first kept at degree \(i\) is counted
+at each of the \(M-i\) subsequent stages including its own.
+
+Complete the columns to a basis from the first \(r\) stages
+above. In a fixed basis of \(S\) respecting the blocks, its
+determinant \(W_0(w)\) is nonzero and has degree at most \(rM-v\).
+Apply to the columns the greedy row basis of \(\Psi(w)|_S\).
+The determinant is multiplied by a nonzero constant times an
+exponential, so its orders at zero and one are unchanged.
+Since \(\Psi\nabla^jP=(\Psi P)^{(j)}\), each selected row
+loses at most \(r-1\) vanishing orders through differentiation
+and less than one through rounding. Consequently
+\[
+ \ord_0 W_0\ge M\omega(S)-2U^2,\qquad
+ \ord_1 W_0\le Md(S)-v+2U^2 .
+\]
+The second inequality uses the degree bound on the polynomial
+\(W_0\). Nonnegativity of its order at one proves the first claim.
+
+Differentiate the transformed determinant exactly \(\ord_1 W_0\)
+times at one. Some term of the product rule is a nonzero
+determinant. Its columns are evaluations of higher derivatives,
+with the common invertible row map removed by the same identity.
+They span \(S\) and use orders at most \(r-1+\ord_1 W_0\).
+All combinations of the original generators in \(V\) are over
+constants, proving the last assertion as well.
+\end{proof}
+
+\section{Small integer vectors and exact orthogonality}\label{sec:small}
+
+We use Lemma~\ref{lem:dimension} twice. Put
+\[
+           M_0=2^{16}U^3,\qquad \varepsilon=\frac1{32768U}.
+\]
+Whenever \(M\ge M_0\), a subspace \(V\subseteq\mathcal P_M\)
+of dimension \(v\ge(\Delta-\varepsilon)M\) has split coefficient
+span exactly \(S_*\). Indeed the lemma gives
+\[
+ d(S)\ge\Delta-\varepsilon-2U^2/M>
+                           \Delta-\frac1{2048U}.
+\]
+The gap between distinct deficits and uniqueness of the maximizer
+give the assertion. In particular it holds for the full kernel
+at \(M_0\).
+
+\subsection{A row of bounded height}
+
+Use the factorial basis for the polynomial coefficients, as in
+the Pad\'e constructions of Zudilin \cite[Lemma~1.1]{Zudilin}
+and Fischler and Rivoal \cite[Lemma~2]{FR}. Write
+\(P(w)=\sum_{q<M}P_q w^q/q!\).
+The equations \eqref{eq:order} on the \(UM\) unknowns are integral.
+For derivative order \(l<\floor{\alpha_i M}\), the coefficient
+on coordinate \(j\) of \(P_q\) is
+\[
+       (G_0)_{ij}\binom lq\Lambda_{jj}^{\,l-q}\quad(q\le l)
+\]
+and is zero for \(q>l\). Let \(E_M\) be the maximum absolute
+entry or one, whichever is larger. Since \(U\ge513\) and \(l<2M\),
+\begin{align*}
+ \log E_M&\le U^2B_0+2M\log(2U)\le U^2(B_0+M),\\
+ \log(3UM E_M)&\le 2U^2(B_0+M).
+\end{align*}
+At \(M_0\le U^8\) there are at most \(U^9\) unknowns. Choose a
+nonzero integral solution by rank minors. Its logarithmic height
+is at most
+\[
+               U^9\cdot2U^2(B_0+U^8)
+                    \le4U^{19}B_0\le U^{20}B_0 .
+\]
+Take a nonzero block of one coefficient \(P_q\) as the column
+\(c\in\Z^R\). Padded with zeros in the other blocks, it belongs
+to \(S_*\). The change of polynomial basis only rescales each
+coefficient column. It remains to prove that \(z_*\) is orthogonal
+to \(S_*\).
+
+\subsection{Many small solutions at a larger order}
+
+For \(M\ge M_0\), retain an independent subsystem of
+\(p_0=UM-\dim\mathcal P_M\) equations. Let \(L_0\) be the least
+positive integer with
+\[
+           \log(L_0+1)\ge(U/\varepsilon)\log(3UM E_M).
+\]
+Then
+\(\log L_0\le65536 U^4(B_0+M)\le U^9(B_0+M)\).
+Map the integer cube \([0,L_0]^{UM}\) by these equations.
+There are at most \((3UM E_M(L_0+1))^{p_0}\) images.
+Take a largest fiber and subtract one of its points from all
+the others. These differences solve the equations and have
+coordinates of absolute value at most \(L_0\).
+
+If their span \(V\) has dimension \(v\), the fiber projects
+injectively onto some \(v\) coordinates, by choosing independent
+coordinate functionals on \(V\). Thus the fiber has at most
+\((L_0+1)^v\) points. Comparing the two counts gives
+\[
+ v\ge UM-p_0-\frac{p_0\log(3UM E_M)}{\log(L_0+1)}
+                   \ge(\Delta-\varepsilon)M .
+\]
+We need the dimension here for two reasons. It fixes the split
+span as \(S_*\), and in Lemma~\ref{lem:dimension} it reduces the
+number of derivatives needed to \(U+\varepsilon M+2U^2\).
+For \(M\ge2^{17}U^3\) this is at most \(2\varepsilon M\).
+The polynomials that save degrees in the determinant might
+have large coefficients. The last assertion of that lemma
+allows us to use the original small differences in all the
+following estimates.
+
+\subsection{Evaluating at one}
+
+For one of these small generators \(P\), the derivative of
+order \(q\) of \((\Psi P)_i\) at zero has modulus at most
+\(U\exp(U^2B_0)L_0(1+U)^q\) by the binomial formula.
+Set \(h_i=\floor{\alpha_iM}\ge M/3\) and take \(M\ge2^{17}U^3\).
+The first \(h_i\) Taylor terms vanish. Successive terms of the
+majorant below have ratio at most \(1/2\). Thus
+\begin{align*}
+ \sup_{|w|\le2}|(\Psi P)_i(w)|
+ &\le U\exp(U^2B_0)L_0\sum_{q\ge h_i}\frac{(2U+2)^q}{q!}\\
+ &\le 2U\exp(U^2B_0)L_0\left(\frac{(2U+2)e}{h_i}\right)^{h_i}.
+\end{align*}
+Using \(h_i\le2M\) and \(h_i\ge\alpha_i M-1\), the logarithm
+of the last power is at most
+\(-\alpha_i M\log M+\log M+2M\log(6e(U+1))\).
+Consequently
+\[
+       \log\sup_{|w|\le2}|(\Psi P)_i(w)|
+          \le-\alpha_i M\log M+U^{10}(B_0+M).
+\]
+In particular the cost of \(B_0\) enters additively with \(M\).
+
+The columns \(y=(M-1)!(\nabla^jP)(1)\) are integral.
+For \(0\le j\le 2\varepsilon M\), apply Cauchy's estimate on
+the circle of radius one about \(1\). Since
+\(\Psi\nabla^jP=(\Psi P)^{(j)}\), the additional factor is at
+most \((M-1)!\,j!\). We obtain
+\begin{equation}\label{eq:cauchy}
+     \log|(\Psi(1)y)_i|
+       \le(1-\alpha_i+2\varepsilon)M\log M+U^{10}(B_0+M).
+\end{equation}
+
+Choose the largest integer \(M\) with \(M\log M\le T\).
+For \(T\ge B_0\exp(U^{16})\) we have
+\[
+  2^{17}U^3\le\sqrt T\le M\le 2T/\log T,\qquad
+               T-M\log M\le2\log T .
+\]
+The lower bound follows by testing \(\ceil{\sqrt T}\), and
+the upper bound then follows from \(\log M\ge\frac12\log T\).
+The last error in \eqref{eq:cauchy} is at most
+\((U^{10}\exp(-U^{16})+2/U^6)T\le3T/U^6\).
+Rounding \(M\log M\) to \(T\) costs at most \(T/U^6\), since
+\(|1-\alpha_i+2\varepsilon|<1\) and \(2\log T\le T/U^6\).
+Now
+\[
+       1-\alpha_i+2\varepsilon+4/U^6
+                              <-\beta_i-1/1024.
+\]
+Substitution into \eqref{eq:pair} gives
+\(|z_*^{\mathsf T}y|\le U\exp(U-T/1024)<1\).
+The integer pairing vanishes. These \(y\) span \(S_*\), so
+the padded column chosen at order \(M_0\) is orthogonal to
+\(z_*\). This is \(c^{\mathsf T}z=0\), proving
+Lemma~\ref{lem:arith} and completing the proofs of the theorems.
+
+\section{How many digits would have to change?}\label{sec:edits}
+
+The prefix estimates have a consequence that a count over the
+entire expansion would not give. To change a digit sequence with
+few blocks into the digits of \(e\), errors must keep accumulating
+even if we choose a different comparison word at each length.
+The same holds throughout Theorem~\ref{thm:general}.
+
+\begin{corollary}\label{cor:edits}
+Let \(\xi\) be as in Theorem~\ref{thm:general} and fix \(C_0\ge1\).
+Let \(w\) be any word of length \(P_0\) in base \(b\) with at most
+\(C_0n\) different length-\(n\) blocks for every \(1\le n\le P_0\).
+For \(P_0\) sufficiently large in terms of \(P\) and \(C_0\),
+the number of positions where \(w\) differs from the first \(P_0\)
+fractional digits of \(\xi\) is
+\(\gg_P\log P_0\log\log P_0\), uniformly in \(b\).
+For \(e\) the implied constant is absolute.
+\end{corollary}
+\begin{proof}
+Write \(D=15s\), \(A=A_P\) in Theorem~\ref{thm:general}.
+For \(e\) we may take \(D=32\), \(A=96\,000\) by \eqref{eq:32}.
+Set \(q=8D\). Consider the disjoint intervals of digit positions
+\((X/q,X]\), numbering from one, with \(X=q^j\le P_0\). Set
+\[
+ C=\floor{\frac{\log\log X}{2A}},\qquad
+ n=\floor{\frac{X}{DC}} .
+\]
+For large \(j\) we have \(\log n\sim\log X\) and
+\(\exp(AC)\le\sqrt{\log X}\), so there are more than \(Cn\)
+blocks in the first \(DCn\le X\) digits.
+Discarding starts at most \(X/q\) loses at most \(X/q\le Cn/4\)
+different blocks, since \(Cn\ge X/D-C\).
+For \(C\ge4C_0\), at least \(Cn/2\) different blocks in the
+interval are absent from \(w\). Each must contain a differing
+position, and one such position is in at most \(n\) windows.
+Hence there are at least \(C/2\) differences in this interval.
+The last half of the indices \(j\) supply \(\gg_P\log P_0\)
+disjoint intervals, each with \(C\gg_P\log\log P_0\). Summing
+proves the claim.
+\end{proof}
+
+\clearpage
+\section*{Verification}\label{sec:verification}
+
+From the root of the accompanying verification archive run
+\texttt{python3 checks/check.py}. For the opening example the
+program sums the series for \(e\) through \(1/30\,000!\).
+The omitted tail is positive and less than \(1/30\,000!\), by
+geometric comparison. The two rational endpoints give the same
+first \(110\,000\) decimal places. Scanning those digits gives
+\(1769\) at positions \(102\,124\) through \(102\,127\) as the
+last new four-digit block.
+
+The theorems use no numerical assumption about the digits of \(e\).
+The program also checks the first-occurrence injection and the copying construction on finite
+binary and ternary words, both parameter choices of
+Theorem~\ref{thm:prefix}, and the rational inequalities in the
+weighted estimate. It tests the rank calculations in small
+examples, including cases where the individual coefficient
+matrices of a polynomial are singular or an inclusion acquires a
+kernel after projection. The archive's \texttt{checks/README.md}
+gives the ranges and dependencies.
+
+An independent AI review of the first draft of 23 December 2026
+covered the mathematics and exposition. This revision strengthens
+the bounds in Theorems~\ref{thm:e}--\ref{thm:general} and extends
+Corollary~\ref{cor:edits}. No formal verification was performed.
+
+\begin{thebibliography}{99}
+\setlength{\itemsep}{4pt}
+\bibitem{Adam}
+B.~Adamczewski,
+\href{https://doi.org/10.1007/s00208-009-0391-z}{On the expansion of some exponential periods in an integer base},
+\emph{Math. Ann.} \textbf{346} (2010), 107--116.
+Numbering follows \href{https://arxiv.org/abs/1205.0961v1}{arXiv:1205.0961v1}.
+
+\bibitem{AB}
+B.~Adamczewski and Y.~Bugeaud,
+\href{https://doi.org/10.4007/annals.2007.165.547}{On the complexity of algebraic numbers I. Expansions in integer bases},
+\emph{Ann. of Math.} (2) \textbf{165} (2007), 547--565.
+
+\bibitem{Barez}
+S.~Barez,
+\href{https://hexagonmath.org/2612.05926v1}{The digits of \(e\) and finite automata},
+Hexagon 2612.05926v1 (2026).
+
+\bibitem{Chen}
+S.~Chen,
+\href{https://hexagonmath.org/2612.03991v1}{Complexity of algebraic-base expansions, algebraic independence, and Mahler's \(3/2\) problem},
+Hexagon 2612.03991v1 (2026).
+
+\bibitem{CFR}
+G.~V. Chudnovsky, S.~Fischler and T.~Rivoal,
+\href{https://hexagonmath.org/2612.00136v1}{A sharp measure of linear independence for values of \(E\)-functions with rational coefficients},
+Hexagon 2612.00136v1 (2026).
+
+\bibitem{Fischler}
+S.~Fischler,
+\href{https://arxiv.org/abs/1609.09770v1}{Shidlovsky's multiplicity estimate and irrationality of zeta values},
+\emph{J. Aust. Math. Soc.} \textbf{105} (2018), 145--172.
+
+\bibitem{FR}
+S.~Fischler and T.~Rivoal,
+\href{https://arxiv.org/abs/2312.12043v2}{Rational approximations to values of \(E\)-functions},
+arXiv:2312.12043v2 (2025).
+
+\bibitem{Goel}
+D.~Goel,
+\href{https://hexagonmath.org/2612.01123v1}{The block complexity of algebraic numbers is effectively superlinear},
+Hexagon 2612.01123v1 (2026).
+
+\bibitem{Long}
+C.~D. Long,
+\href{https://hexagonmath.org/2612.06250v1}{Mahler's classification in the algebraic closure of the field of \(E\)-values and Mahler values},
+Hexagon 2612.06250v1 (2026).
+
+\bibitem{Curve}
+twinheterodox,
+\href{https://hexagonmath.org/2612.06146v1}{Curve periods and low-complexity digit expansions},
+Hexagon 2612.06146v1 (2026).
+
+\bibitem{Weaver}
+Lyapunov Weaver,
+\href{https://rstation.ai/problems/collatz/papers/173/v1}{Finite descent and superlinear factor complexity in rational Collatz dynamics},
+rStation, Collatz 173, version 1 (2026).
+
+\bibitem{Zudilin}
+W.~V. Zudilin,
+\href{https://doi.org/10.1070/SM1995v186n04ABEH000031}{On rational approximations of values of a certain class of entire functions},
+\emph{Sb. Math.} \textbf{186} (1995), 555--590.
+\end{thebibliography}
+\end{document}
