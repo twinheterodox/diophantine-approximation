@@ -1,0 +1,7 @@
+EBlocks/Lindemann.lean and EBlocks/LindemannAlgebra.lean
+adapt the proofs in Mathlib/NumberTheory/Transcendental/Lindemann
+(Basic.lean and AlgebraicPart.lean), by Yuyang Zhao, copyright 2022.
+https://github.com/leanprover-community/mathlib4/tree/6b0789bdeca4439e9192d3df66ab39fc02d7494d/Mathlib/NumberTheory/Transcendental/Lindemann
+Licensed under the Apache License, Version 2.0. The original copyright
+headers are preserved. Imports and proofs were adapted to Lean 4.36.0
+and the analytical part shipped with the pinned Mathlib version.

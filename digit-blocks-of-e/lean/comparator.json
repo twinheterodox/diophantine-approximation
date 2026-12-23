@@ -1,0 +1,17 @@
+{
+  "challenge_module": "EBlocksChallenge",
+  "solution_module": "EBlocksSolution",
+  "theorem_names": [
+    "EBlocks.theorem_one",
+    "EBlocks.theorem_two_real",
+    "EBlocks.theorem_two",
+    "EBlocks.theorem_three",
+    "EBlocks.algebraic_over_e"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

@@ -1,0 +1,24 @@
+name = "digit-blocks-of-e"
+version = "0.1.0"
+keywords = ["math"]
+defaultTargets = ["EBlocks"]
+
+[leanOptions]
+pp.unicode.fun = true
+relaxedAutoImplicit = false
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+
+[[lean_lib]]
+name = "EBlocks"
+
+[[lean_lib]]
+name = "EBlocksSolution"
+
+[[lean_lib]]
+name = "EBlocksChallenge"
