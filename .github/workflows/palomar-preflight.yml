@@ -1,0 +1,22 @@
+name: Palomar preflight for digit-blocks-of-e
+
+on:
+  push:
+    branches: [palomar-preflight-chain-b6cd131]
+    paths: [.github/workflows/palomar-preflight.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+    with:
+      repository: twinheterodox/diophantine-approximation
+      commit: b6cd13103ba07ae713e0f3936c3effbe2b70ab9a
+      pipeline_commit: e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+      request_id: chainb6cd131
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: >-
+        {"project_path":"digit-blocks-of-e/lean","comparator_config_path":"digit-blocks-of-e/lean/comparator.json","authorization_relationship":"I am a responsible author or maintainer"}
