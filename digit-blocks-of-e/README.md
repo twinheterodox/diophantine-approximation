@@ -31,6 +31,10 @@ The thresholds are very large. The point is that the prefix length grows linearl
 - If $\xi$ is irrational and $p_b(n,\xi)/n$ stays bounded along an infinite sequence of lengths in some integer base, then $\xi$ and $e$ are algebraically independent. This also uses [Adamczewski and Bugeaud, Theorem 1](https://doi.org/10.4007/annals.2007.165.547).
 - Fix $C_0\ge1$. A word of length $N$ with at most $C_0j$ distinct length-$j$ blocks for every $1\le j\le N$ must differ from the first $N$ fractional digits of $\xi$ in at least a constant times $\log N\log\log N$ places for all sufficiently large $N$. This holds for every $\xi$ in the first item, with a constant depending only on $P$, and with an absolute constant for $e$.
 
+## Lean
+
+The [Lean formalization](https://github.com/twinheterodox/diophantine-approximation/blob/b6cd13103ba07ae713e0f3936c3effbe2b70ab9a/digit-blocks-of-e/lean/README.md) proves Theorems 1–3 as stated, including both prefix bounds and an explicit threshold for Theorem 3. The guide gives the five checked statements and a calculator for the threshold. Corollaries 4 and 9, the examples and the finite checks are outside this selection.
+
 ## Reading and checking the proof
 
 Section 2 shows how to copy the prefix using a short text. Sections 4–6 turn those copies into equations and count how many independent equations survive at each precision. Section 7 bounds the dimension lost at each precision when the equation comes from a polynomial relation with $e$. Sections 8–9 prove the arithmetic estimate stated in Section 3.

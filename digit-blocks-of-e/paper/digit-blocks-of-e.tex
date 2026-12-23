@@ -1351,10 +1351,19 @@ gives the ranges and dependencies.
 An independent AI review of the first draft of 23 December 2026
 covered the mathematics and exposition. This revision strengthens
 the bounds in Theorems~\ref{thm:e}--\ref{thm:general} and extends
-Corollary~\ref{cor:edits}. No formal verification was performed.
+Corollary~\ref{cor:edits}.
+
+\section*{Lean}
+
+The \href{https://github.com/twinheterodox/diophantine-approximation/blob/b6cd13103ba07ae713e0f3936c3effbe2b70ab9a/digit-blocks-of-e/lean/README.md}{Lean formalization} proves
+Theorems~\ref{thm:e}--\ref{thm:general} with no additional hypotheses.
+It includes both prefix bounds and gives an explicit value of
+\(A_P\) from the coefficients of \(P\).
+Corollaries~\ref{cor:indep} and~\ref{cor:edits} and the finite
+computations above are outside its scope.
 
 \begin{thebibliography}{99}
-\setlength{\itemsep}{4pt}
+\small\setlength{\itemsep}{2pt}
 \bibitem{Adam}
 B.~Adamczewski,
 \href{https://doi.org/10.1007/s00208-009-0391-z}{On the expansion of some exponential periods in an integer base},

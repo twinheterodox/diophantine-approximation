@@ -12,8 +12,8 @@
     "check.py"
   ],
   "sha256": {
-    "paper/digit-blocks-of-e.tex": "3418407ceb62eb57498740c3f9baf6868e9d873bb2be68970524ddf497767d0d",
-    "output/pdf/digit-blocks-of-e.pdf": "9443e3b211f8671402b0e6b6e6e50955180c9e5bb3baa9d301f6c4b1d5a9b818",
+    "paper/digit-blocks-of-e.tex": "fb746e5ff4a360251760989de30e169ced68a2cae92a39afa692ec54b21af0f3",
+    "output/pdf/digit-blocks-of-e.pdf": "52c0f3be952451d32bffdd13c79807953c7ee5bc34bb9889434a82a90ab67be1",
     "output/pdf/digit-blocks-of-e-checks.zip": "af85032ec43e59748f6832c6b9da049d2ac1b3cf4106d6f4d445da21745c12d5"
   }
 }
