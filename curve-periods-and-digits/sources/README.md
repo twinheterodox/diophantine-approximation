@@ -12,11 +12,11 @@
 
 [Chen, Theorem 3](https://hexagonmath.org/pdf/2612.03991v1#page=2) is an additional external input for Corollary 2 and the opening example. Set the arguments equal to the reciprocals of the bases and use the real place. The shifted digit series are transcendental by [Adamczewski and Bugeaud, Theorem 1](https://doi.org/10.4007/annals.2007.165.547), or by the field theorem. Chen gives independence over the rationals, and the field theorem preserves it over the curve-period field.
 
-Multiplicative independence is required for this application. The field theorem permits dependent bases. Neither the common subsequence condition nor the digit errors alone give the individual independence hypotheses in Chen’s result.
+Multiplicative independence is required for this application. The field theorem permits dependent bases. Neither the common subsequence condition nor the digit errors alone give the individual independence conditions in Chen’s result.
 
 ## Other comparisons
 
-- [Denktaş’s Lean deduction](https://github.com/KoksalBerkay/automatic-irrationality-exponents/blob/main/lean/CurvePeriodComplexity.lean) takes the integer Subspace Theorem as an explicit hypothesis. [Darling, Theorem A](https://hexagonmath.org/2612.03455v1) treats separation and Hamming disagreement for irrational elements of the period field.
+- [Denktaş’s Lean deduction](https://github.com/KoksalBerkay/automatic-irrationality-exponents/blob/d1dd22fc8062cb5176cb067ee4ca7d5b7386db4d/lean/CurvePeriodComplexity.lean) uses the integer Subspace Theorem to prove superlinear subword complexity for irrational real elements of the curve-period field. Our bounds on reading length and digit changes apply to irrational reals algebraic over that field, with the additional inputs in the [Lean guide](../lean/README.md). [Darling, Theorem A](https://hexagonmath.org/2612.03455v1) treats separation and Hamming disagreement for irrational elements of the period field.
 - [Krisman, Theorem 1.1](https://hexagonmath.org/2612.01588v1) treats lacunary sums over that field.
 - [De Jesús, Theorems 1–4 and Section 10](https://hexagonmath.org/2612.02722v1) discusses values of Hecke–Mahler series, rational dilations and adjoining a particular slope. The two slopes in the opening example cannot both be fractional parts of rational dilations of one slope.
 - [Long, Sections 5–6](https://hexagonmath.org/2612.05973v1) uses a dimension comparison for the disjointness of E-values and Mahler values.

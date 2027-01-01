@@ -12,8 +12,8 @@
     "check.py"
   ],
   "sha256": {
-    "paper/curve-periods-and-digits.tex": "cf4e59d804bead376a01b617c599246b63ca5b26d5c70bc99624d1e2a2ab9156",
-    "output/pdf/curve-periods-and-digits.pdf": "302994904f1b3c17912f94e750e975d15173b396eeaf202b48eaa9e410dc666e",
+    "paper/curve-periods-and-digits.tex": "c3129b6677608c6c5bcd633e1cd7d5e548e69bb781b0338b9b0cf8307a2d14b5",
+    "output/pdf/curve-periods-and-digits.pdf": "b2b37915b99a2633721fe5ffd6a1fea8a4ae6782d511877cf9d4e96de63ebf00",
     "output/pdf/curve-periods-and-digits-checks.zip": "9188fdf1ae75331dc10e2eb7545435abcbcc46fc5d43bed43a4a6fcf9051d6d8"
   }
 }
