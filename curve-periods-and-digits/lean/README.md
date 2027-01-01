@@ -4,7 +4,7 @@
 
 [Paper](../output/pdf/curve-periods-and-digits.pdf) · [Manuscript source](../paper/curve-periods-and-digits.tex) · [Ten Lean theorems](CurveDigitsSolution.lean) · [Standalone statements](CurveDigitsChallenge.lean) · [Statement map](formalization.yaml)
 
-**Conditional reduction.** Lean proves the implications below for the field of curve periods. Every row uses three external inputs, the integer Subspace Theorem for that field, a construction of sequence fields, and a finite block decomposition. The final column lists further inputs. The abstract's conclusions all appear here. The external inputs remain hypotheses.
+**Conditional reduction.** Lean proves the implications below for the field of curve periods. Every row uses three external inputs, the integer Subspace Theorem for that field, a construction of sequence fields, and a finite block decomposition. The final column lists further inputs. The abstract's conclusions all appear here. This project does not prove the external inputs in Lean.
 
 ## What the theorems say
 
@@ -43,7 +43,13 @@ All names belong to the namespace `CurveDigits`. Write F for the field of curve 
 
 4. **`IndependentSeries`.** Only the three independence statements use [Chen, Theorem 3](https://hexagonmath.org/pdf/2612.03991v1#page=2). At the real place, linear-complexity series over finite rational alphabets with multiplicatively independent nonzero rational arguments of absolute value below one and transcendental values have algebraically independent values over ℚ. [Series.lean](CurveDigits/Series.lean) and [Bases.lean](CurveDigits/Bases.lean) handle reciprocal bases, the integer part, convergence, transcendence of the individual values from disjointness, and the independence of 2 and 10.
 
-5. **Facts about π.** The two independence statements involving π take its membership in F (the manuscript's loop integral of dz/z) and transcendence over ℚ (Lindemann, *Über die Zahl π*, 1882) as separate hypotheses. For √π, Lean uses membership of π and Mathlib's irrationality of π.
+5. **Facts about π.** The two independence statements involving π take its membership in F (the manuscript's loop integral of dz/z) and transcendence over ℚ (Lindemann, *Über die Zahl π*, 1882) as separate inputs. For √π, Lean uses membership of π and Mathlib's irrationality of π.
+
+## Related results
+
+[Von Liechtenstein’s Theorem 1](https://doi.org/10.5281/zenodo.25297138) treats automatic numbers for a fixed pair of input and output bases. We adapt the use of shifted copies and elimination at all precisions from §§2–3. Lean proves the estimates for the more general field theorem here without using Theorem 1 as an input.
+
+[The Lean proof by Denktaş](https://github.com/KoksalBerkay/automatic-irrationality-exponents/blob/d1dd22fc8062cb5176cb067ee4ca7d5b7386db4d/lean/CurvePeriodComplexity.lean) uses the integer Subspace Theorem to deduce superlinear subword complexity for irrational real elements of F. With the additional sequence and decomposition inputs above, our bounds apply to irrational reals algebraic over F. They specify how far to read and how many digits must change to meet a fixed linear bound.
 
 ## Proof guide
 

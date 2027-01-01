@@ -1,9 +1,18 @@
 version: v0.4
 project:
   name: Curve periods and low-complexity digit expansions
-  description: Conditional reduction of Theorems 1 and 3, the edited-generator extension, the finite statements
-    of Corollary 2 including the binary and decimal case, and both conclusions of Corollary 4 including the decimal
-    reading bound for √π.
+  description: Let F be the field of curve periods. Lean takes as inputs the integer Subspace Theorem over
+    F, the specified sequence-field construction adapted from Chen with its lifting and limit properties, and
+    Chen’s finite block decomposition. It proves that F is linearly disjoint over ℚ from the field generated
+    by reals with O(n) distinct blocks of n digits in some integer base. Bases may vary. The conclusion still
+    holds if changing O(log M) digits in each sufficiently long prefix of length M suffices to meet a uniform
+    linear bound on block counts. With Chen’s independence theorem, any finite family of irrational reals of
+    linear block complexity in multiplicatively independent bases is algebraically independent over F. Given
+    that π belongs to F and is transcendental, adjoining π gives algebraic independence over ℚ, including the
+    case of bases 2 and 10. For each irrational real algebraic over F, each integer base b ≥ 2 and each real
+    C ≥ 1, some positive integer L suffices to find more than Cn distinct length-n blocks in the first Ln digits
+    for all large n. The minimum number of digit changes needed to leave at most Ck distinct length-k blocks
+    for every k ≤ M in the first M digits grows faster than log M.
   authors:
   - twinheterodox
   license: Apache-2.0
@@ -25,29 +34,35 @@ sources:
   type: paper
   relationship: formalizes
   id: https://github.com/twinheterodox/diophantine-approximation/blob/9f4092ecfde9b0cee1c78cc6572ed172e95c2a26/curve-periods-and-digits/paper/curve-periods-and-digits.tex
-  note: 22 December 2026 manuscript, paper/curve-periods-and-digits.tex in the paper directory. TeX SHA-256 fde34294261f2e96bda3898de059d55cbfaad92a416f642304d2338ecf03d94c.
-    PDF SHA-256 44d604ce5305e6773081f1e0d04cfbb29f564576fbf7436879eb35c453015378.
+  note: 22 December 2026 manuscript, paper/curve-periods-and-digits.tex in the paper directory. TeX SHA-256
+    fde34294261f2e96bda3898de059d55cbfaad92a416f642304d2338ecf03d94c. PDF SHA-256 44d604ce5305e6773081f1e0d04cfbb29f564576fbf7436879eb35c453015378.
 - title: Arithmetic tensor geometry, periods and transcendence
   authors:
   - OpenAI
   type: paper
-  relationship: background
+  relationship: adapts
   id: https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/Transcendence/CurvePeriods/ApproximationAndSubspace.lean
-  note: Family 382. Definition of curvePeriodField and statement of integer_subspace.
+  note: From Family 382 we adapt the definition of the curve-period field and the statement of the integer
+    Subspace Theorem with coordinate forms at the selected primes. The theorem is an input. Lean proves the
+    passage to the limiting inequality using the specified sequence fields.
 - title: Complexity of algebraic-base expansions, algebraic independence, and Mahler's 3/2 problem
   authors:
   - Shiwei Chen
   type: paper
-  relationship: background
+  relationship: adapts
   id: https://hexagonmath.org/2612.03991v1
-  note: Lemma 2.1, Theorem 3 and the sequence construction in Section 4 including Lemma 4.2.
+  note: The inputs adapt the sequence-field construction of §4, including Lemma 4.2, and the finite block decomposition
+    of Lemma 2.1 for rational digits at 1/b. The three independence results also use Theorem 3 at the real
+    place. Lean proves the deductions from these inputs.
 - title: Transcendence of automatic numbers over the field of curve periods
   authors:
   - M. R. P. von Liechtenstein
   type: paper
-  relationship: background
+  relationship: adapts
   id: https://doi.org/10.5281/zenodo.25297138
-  note: Version 2, §§2–3. Shifted copies and elimination at all precisions. The present package proves its own estimates.
+  note: Version 2, Theorem 1 and §§2–3. We extend the result for automatic numbers with a fixed pair of input
+    and output bases and adapt the method of shifted copies and elimination at all precisions. Lean proves
+    the estimates here without assuming Theorem 1.
 - title: Linear equations in variables which lie in a multiplicative group
   authors:
   - J.-H. Evertse
@@ -56,7 +71,8 @@ sources:
   type: paper
   relationship: background
   id: https://annals.math.princeton.edu/2002/155-3/p04
-  note: Theorem 1.1 underlies monomial independence in the sequence construction. This property is included in SequenceFields.
+  note: Theorem 1.1 underlies monomial independence in the sequence construction. This property is included
+    in SequenceFields.
 - title: Über die Zahl π
   authors:
   - Ferdinand Lindemann
@@ -65,8 +81,14 @@ sources:
   note: 1882. Transcendence of π.
 related_formalizations:
 - id: https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/Transcendence/CurvePeriods/ApproximationAndSubspace.lean
-  relationship: Adapted the field definition and specialized the integer_subspace statement. No upstream proof is
-    imported.
+  relationship: adapts
+  note: We adapt the field definition and specialize the statement of integer_subspace. This project does not
+    import its proof.
+- id: https://github.com/KoksalBerkay/automatic-irrationality-exponents/blob/d1dd22fc8062cb5176cb067ee4ca7d5b7386db4d/lean/CurvePeriodComplexity.lean
+  relationship: independent
+  note: K. B. Denktaş deduces superlinear subword complexity for irrational real elements of the curve-period
+    field from the integer Subspace Theorem. With the additional inputs listed here, Lean gives reading length
+    and digit change bounds for irrational reals algebraic over that field. We do not import that proof.
 status:
   scope: Conditional reduction of Theorems 1 and 3, the edited-generator extension, the finite statements of Corollary
     2 including the binary and decimal case, and both conclusions of Corollary 4 including the decimal reading bound
